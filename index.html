@@ -58,7 +58,8 @@ header.sc{border-bottom-color:var(--line)}
 .links a.sos{background:var(--red);color:#fff;font-weight:800;margin-left:6px}
 .links a.sos.on{box-shadow:0 0 0 4px var(--redsoft)}
 .burger{display:none;margin-left:auto;background:var(--tint);border:0;border-radius:12px;width:46px;height:46px;cursor:pointer}
-@media(max-width:820px){.burger{display:grid;place-items:center}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;align-items:stretch;padding:8px max(4vw,16px) 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a.sos{margin:6px 0 0;text-align:center}}
+.sosq{display:none;margin-left:auto;text-decoration:none;background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:10px 18px;white-space:nowrap}
+@media(max-width:1100px){.burger{display:grid;place-items:center;margin-left:10px}.sosq{display:inline-flex}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;align-items:stretch;gap:2px;padding:8px max(4vw,16px) 18px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);max-height:calc(100svh - 80px);overflow-y:auto}.links.open{display:flex}.links a{padding:14px 18px;font-size:17px}.links a.sos{display:none}.links .user{order:-1;padding:6px 18px 10px;max-width:none;border-bottom:1px solid var(--line);margin-bottom:4px}}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 26px;font-weight:800;text-decoration:none;cursor:pointer;border:2px solid var(--pri);background:var(--pri);color:var(--onpri);transition:transform .15s ease,background .2s;min-height:46px}
 .btn:active{transform:scale(.97)}
@@ -293,6 +294,7 @@ summary.linkbtn{list-style:none}summary.linkbtn::-webkit-details-marker{display:
 <header id="hdr">
   <nav class="nav wrap" aria-label="Navigasi utama">
     <a class="brand" href="#beranda" aria-label="Seniora, beranda"><img src="assets/logo-ikon.png" alt="" width="43" height="40"><img src="assets/logo-teks.png" alt="Seniora" width="127" height="30"></a>
+    <a class="sosq" href="#sos">Tombol SOS</a>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="links"><svg class="ico"><use href="#i-menu"/></svg></button>
     <div class="links" id="links">
       <a href="#beranda" data-r="beranda">Beranda</a>
@@ -662,7 +664,9 @@ function route(){
   if(toLayanan)setTimeout(()=>$('#layanan').scrollIntoView(),0);else window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-$('#burger').onclick=()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$('#burger').onclick=()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o);$('#burger').setAttribute('aria-label',o?'Tutup menu':'Buka menu')};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#links').classList.contains('open')){$('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');$('#burger').focus()}});
+document.addEventListener('click',e=>{if($('#links').classList.contains('open')&&!e.target.closest('#links,#burger')){$('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
 addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>8),{passive:true});
 
 // ---------- auth ----------
