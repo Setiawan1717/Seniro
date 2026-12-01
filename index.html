@@ -200,7 +200,7 @@ header.sc{border-bottom-color:var(--line)}
 svg text{font-family:Nunito,sans-serif}
 .chart-h{margin-top:22px;font-weight:800}
 .med{display:grid;gap:12px;margin-top:16px}
-.mi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--tint);border:2px solid transparent}
+.mi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--tint);border:2px solid transparent}
 .mi.next{background:var(--card);border-color:var(--pri)}
 .mi b{display:block;font-size:15px}
 .mi span{font-size:13px;color:var(--muted)}
@@ -236,6 +236,30 @@ svg text{font-family:Nunito,sans-serif}
 @media(max-width:1000px){.pick{grid-template-columns:minmax(0,1fr)}.pgrid{grid-column:auto}.sum{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dgrid,.sosgrid,.okgrid{grid-template-columns:minmax(0,1fr)}.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid>div:first-child{grid-column:1/-1}}
 @media(max-width:760px){.hero,.about,.steps-grid,.when{grid-template-columns:minmax(0,1fr)}.hero .fig{max-width:460px;margin:0 auto;width:100%}.steps-grid .fig{justify-self:center;max-width:320px}.svc,.feats{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.pgrid,.kv{grid-template-columns:minmax(0,1fr)}.cal{gap:5px}.cal button{height:38px}.who .chip{margin-left:0}.ct{flex-wrap:wrap}.ct>div{flex:1 1 calc(100% - 80px)}.ct .btn{margin-left:70px}.stats{gap:12px}}
+.tabs{display:flex;gap:6px;background:var(--tint);padding:5px;border-radius:999px;margin-bottom:22px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:999px;height:44px;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.authbox{max-width:480px;margin:0 auto}
+.fl{display:grid;gap:14px}
+.fl label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:15px}
+.fl input,.fl select{height:50px;border:2px solid var(--sage);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px;font-weight:500;width:100%}
+.fl input:focus,.addf input:focus{border-color:var(--pri);outline:none}
+.msg{font-weight:700;font-size:15px;color:var(--head)}.msg:empty{display:none}.msg.err{color:var(--red)}
+.linkbtn{background:none;border:0;padding:0;color:var(--head);font-weight:800;text-decoration:underline;cursor:pointer;font-size:15px}
+summary.linkbtn{list-style:none}summary.linkbtn::-webkit-details-marker{display:none}summary.linkbtn::before{content:"+ "}
+.lsel{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.lsel:empty{display:none}
+.lsel select{height:44px;border:2px solid var(--sage);border-radius:12px;padding:0 12px;background:var(--card);font-weight:700;max-width:100%}
+.empty{color:var(--muted);font-size:15px;padding:8px 0;margin:0}
+.calnav{margin-left:auto;display:flex;gap:6px}
+.calnav button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:800;font-size:18px}
+.calnav button[disabled]{opacity:.35;cursor:not-allowed}
+.x{border:0;background:transparent;color:var(--muted);cursor:pointer;min-width:36px;height:36px;border-radius:8px;font-size:20px;line-height:1;font-weight:700;white-space:nowrap}
+.x:hover{background:var(--tint);color:var(--red)}
+.x[data-arm]{font-size:14px;color:var(--red)}
+.user{font-weight:700;color:var(--muted);padding:0 6px;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.loading{opacity:.6}
+.sosbtn[disabled]{background:var(--sage);cursor:not-allowed;box-shadow:none}
 </style>
 </head>
 <body>
@@ -272,6 +296,9 @@ svg text{font-family:Nunito,sans-serif}
       <a href="#beranda" data-r="beranda">Beranda</a>
       <a href="#pesan" data-r="pesan">Pesan Pendamping</a>
       <a href="#dashboard" data-r="dashboard">Dashboard Keluarga</a>
+      <a href="#masuk" data-r="masuk" id="navmasuk">Masuk</a>
+      <span class="user" id="navuser" hidden></span>
+      <a href="#beranda" id="navkeluar" hidden>Keluar</a>
       <a href="#sos" data-r="sos" class="sos">Tombol SOS</a>
     </div>
   </nav>
@@ -348,9 +375,33 @@ svg text{font-family:Nunito,sans-serif}
         <div><h4>Layanan</h4><ul><li><a href="#dashboard">Dashboard keluarga</a></li><li><a href="#pesan">Pesan pendamping</a></li><li><a href="#sos">SOS</a></li></ul></div>
         <div><h4>Legal</h4><ul><li><a href="#beranda">Kebijakan privasi</a></li><li><a href="#beranda">Syarat &amp; ketentuan</a></li></ul></div>
       </div>
-      <small>© 2026 Seniora. Nama, nomor, dan data di situs ini adalah contoh.</small>
+      <small>© 2026 Seniora. Kontak di footer dan daftar pendamping awal masih contoh.</small>
     </div>
   </footer>
+</section>
+
+
+<!-- ============ MASUK ============ -->
+<section class="view page" id="v-masuk" hidden>
+  <div class="wrap">
+    <div class="authbox">
+      <h1 style="text-align:center" id="authtitle">Masuk ke Seniora</h1>
+      <p class="lead" style="text-align:center;margin:12px auto 0" id="authlead">Masuk untuk memesan pendamping, memantau kondisi orang tua, dan memakai tombol SOS.</p>
+      <div class="card" style="margin-top:28px">
+        <div class="tabs" role="tablist" id="tabs"><button type="button" data-m="masuk" class="on" role="tab" aria-selected="true">Masuk</button><button type="button" data-m="daftar" role="tab" aria-selected="false">Daftar</button></div>
+        <form class="fl" id="authf" novalidate>
+          <label for="a-nama" data-only="daftar" hidden>Nama lengkap<input id="a-nama" autocomplete="name" placeholder="Contoh: Rina Wulandari"></label>
+          <label for="a-tel" data-only="daftar" hidden>Nomor HP<input id="a-tel" type="tel" autocomplete="tel" placeholder="08xx-xxxx-xxxx"></label>
+          <label for="a-email" data-only="masuk daftar">Email<input id="a-email" type="email" autocomplete="email" placeholder="nama@email.com"></label>
+          <label for="a-pass">Password<input id="a-pass" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"></label>
+          <button class="btn block" type="submit" id="authsubmit">Masuk</button>
+          <p class="msg" id="authmsg" role="status"></p>
+          <p class="note" data-only="masuk"><button type="button" class="linkbtn" id="lupa">Lupa password?</button></p>
+        </form>
+      </div>
+      <p class="note" style="text-align:center;margin-top:16px">Akun baru terdaftar sebagai keluarga. Akun pendamping diaktifkan oleh admin Seniora.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ PESAN ============ -->
@@ -360,31 +411,33 @@ svg text{font-family:Nunito,sans-serif}
     <p class="lead">Pilih layanan, tentukan jadwal, lalu pilih mahasiswa pendamping yang sudah terverifikasi.</p>
 
     <div class="stephead"><span class="n">1</span><h2>Pilih layanan</h2></div>
-    <div class="svc" id="svc"></div>
+    <div class="svc" id="svc"><p class="empty">Memuat layanan…</p></div>
 
     <div class="stephead"><span class="n">2</span><h2>Pilih tanggal dan durasi</h2></div>
     <div class="when">
       <div class="card">
-        <div class="cal-h"><svg class="ico"><use href="#i-cal"/></svg>Desember 2026</div>
+        <div class="cal-h"><svg class="ico"><use href="#i-cal"/></svg><span id="calmonth"></span>
+          <span class="calnav"><button type="button" id="calprev" aria-label="Bulan sebelumnya">‹</button><button type="button" id="calnext" aria-label="Bulan berikutnya">›</button></span></div>
         <div class="cal" id="cal"></div>
         <p style="margin-top:14px;font-weight:800;font-size:15px" id="calsel"></p>
       </div>
       <div class="card">
         <h3>Jam mulai</h3><div class="opts" id="jam"></div>
         <h3>Durasi</h3><div class="opts" id="dur"></div>
-        <p class="note">Jam mulai dan durasi menentukan biaya. Anda bisa mengubahnya sebelum konfirmasi.</p>
+        <p class="note">Jam mulai dan durasi menentukan biaya. Pesanan paling cepat untuk besok.</p>
       </div>
     </div>
 
     <div class="stephead"><span class="n">3</span><h2>Pilih pendamping</h2></div>
     <div class="pick">
-      <div class="pgrid" id="cgs"></div>
+      <div class="pgrid" id="cgs"><p class="empty">Memuat pendamping…</p></div>
       <aside class="card strong sum" aria-live="polite">
         <h3 style="font-size:21px">Ringkasan pesanan</h3>
         <dl id="sumdl"></dl>
         <div class="tot"><span>Perkiraan biaya</span><b id="sumtot"></b></div>
-        <button class="btn block" style="margin-top:18px" id="lanjut">Lanjut ke konfirmasi</button>
-        <p class="note" style="margin-top:12px">Pesanan belum dibuat sampai Anda mengonfirmasinya di halaman berikut.</p>
+        <button class="btn block" style="margin-top:18px" id="lanjut">Buat pesanan</button>
+        <p class="msg err" id="pesanmsg" role="alert" style="margin-top:10px"></p>
+        <p class="note" style="margin-top:8px" id="pesannote">Ditambah biaya layanan Rp 10.000. Pesanan langsung diteruskan ke pendamping.</p>
       </aside>
     </div>
   </div>
@@ -394,9 +447,9 @@ svg text{font-family:Nunito,sans-serif}
 <section class="view page" id="v-konfirmasi" hidden>
   <div class="wrap">
     <div class="okhead">
-      <div class="okic"><svg class="ico"><use href="#i-check"/></svg></div>
-      <span class="pill">Pesanan berhasil</span>
-      <h1>Pesanan Anda Sudah Kami Terima</h1>
+      <div class="okic" id="okic"><svg class="ico"><use href="#i-check"/></svg></div>
+      <span class="pill" id="okpill">Pesanan berhasil</span>
+      <h1 id="okh1">Pesanan Anda Sudah Kami Terima</h1>
       <p id="okmsg"></p>
       <p class="meta" id="okmeta"></p>
     </div>
@@ -417,6 +470,8 @@ svg text{font-family:Nunito,sans-serif}
         <div id="okbill"></div>
         <a class="btn block" href="#dashboard" style="margin-top:22px">Lihat dashboard keluarga</a>
         <a class="btn ghost block" href="#pesan" style="margin-top:12px">Pesan lagi</a>
+        <button class="linkbtn" id="okcancel" style="margin-top:16px;color:var(--red)">Batalkan pesanan ini</button>
+        <p class="msg" id="okcmsg" role="status"></p>
       </div>
     </div>
   </div>
@@ -426,43 +481,78 @@ svg text{font-family:Nunito,sans-serif}
 <section class="view page" id="v-dashboard" hidden>
   <div class="wrap">
     <h1>Dashboard Keluarga</h1>
-    <p class="lead">Kondisi Ibu Sari Wulandari, Selasa, 1 Desember 2026.</p>
-    <div class="alert" id="alert"></div>
-    <div class="stats" id="stats"></div>
-    <div class="dgrid">
-      <div class="dcol">
-        <div class="card">
-          <h2>Catat kondisi hari ini</h2>
-          <p class="muted" style="margin-top:6px;font-size:15px">Isi seperlunya. Data tampil di grafik dan dibagikan ke keluarga.</p>
-          <form class="form" id="catat" novalidate>
-            <label for="f-sys">Tekanan darah atas (mmHg)<input id="f-sys" type="number" inputmode="numeric" min="60" max="250" placeholder="Contoh: 120"></label>
-            <label for="f-dia">Tekanan darah bawah (mmHg)<input id="f-dia" type="number" inputmode="numeric" min="40" max="150" placeholder="Contoh: 80"></label>
-            <label for="f-glu">Gula darah (mg/dL)<input id="f-glu" type="number" inputmode="numeric" min="40" max="500" placeholder="Contoh: 100"></label>
-            <label for="f-act">Aktivitas hari ini<select id="f-act"><option>Jalan pagi</option><option>Senam ringan</option><option>Berkebun</option><option>Istirahat di rumah</option><option>Kontrol ke dokter</option></select></label>
-            <label for="f-note" class="full">Catatan (opsional)<input id="f-note" type="text" placeholder="Misalnya: nafsu makan baik"></label>
-            <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">Simpan catatan</button><span class="saved" id="savedmsg" role="status"></span></div>
-          </form>
+    <p class="lead" id="dlead">Memuat…</p>
+    <div class="lsel" id="lselwrap"></div>
+
+    <div id="nolansia" class="card" hidden style="margin-top:28px;max-width:640px">
+      <h2>Tambah profil orang tua</h2>
+      <p class="muted" style="margin-top:6px">Dipakai untuk pesanan, catatan kesehatan, dan tombol SOS. Hanya anggota keluarga yang Anda undang yang bisa melihatnya.</p>
+      <form class="fl" id="lansiaf" style="margin-top:18px" novalidate>
+        <label for="l-nama">Nama<input id="l-nama" placeholder="Contoh: Ibu Sari Wulandari"></label>
+        <label for="l-alamat">Alamat rumah<input id="l-alamat" placeholder="Contoh: Jl. Melati No. 12, Malang"></label>
+        <div class="row" style="margin-top:4px"><button class="btn" type="submit">Simpan</button><button class="btn ghost" type="button" id="lansiacancel" hidden>Batal</button></div>
+        <p class="msg" id="lansiamsg" role="status"></p>
+      </form>
+    </div>
+
+    <div id="dmain" hidden>
+      <div class="alert" id="alert"></div>
+      <div class="stats" id="stats"></div>
+      <div class="dgrid">
+        <div class="dcol">
+          <div class="card">
+            <h2>Catat kondisi hari ini</h2>
+            <p class="muted" style="margin-top:6px;font-size:15px">Isi seperlunya. Data tampil di grafik dan dibagikan ke keluarga.</p>
+            <form class="form" id="catat" novalidate>
+              <label for="f-sys">Tekanan darah atas (mmHg)<input id="f-sys" type="number" inputmode="numeric" min="60" max="250" placeholder="Contoh: 120"></label>
+              <label for="f-dia">Tekanan darah bawah (mmHg)<input id="f-dia" type="number" inputmode="numeric" min="40" max="150" placeholder="Contoh: 80"></label>
+              <label for="f-glu">Gula darah (mg/dL)<input id="f-glu" type="number" inputmode="numeric" min="40" max="500" placeholder="Contoh: 100"></label>
+              <label for="f-act">Aktivitas hari ini<select id="f-act"><option value="">Tidak diisi</option><option>Jalan pagi</option><option>Senam ringan</option><option>Berkebun</option><option>Istirahat di rumah</option><option>Kontrol ke dokter</option></select></label>
+              <label for="f-note" class="full">Catatan (opsional)<input id="f-note" type="text" placeholder="Misalnya: nafsu makan baik"></label>
+              <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">Simpan catatan</button><span class="msg" id="savedmsg" role="status"></span></div>
+            </form>
+          </div>
+          <div class="card">
+            <h2>Ringkasan 7 hari</h2>
+            <p class="muted" style="font-size:15px;margin-top:4px" id="range7"></p>
+            <p class="chart-h">Tekanan darah</p><p class="note" id="bpavg"></p>
+            <div class="chart" id="bpfig" role="img" aria-label="Grafik tekanan darah 7 hari"></div>
+            <p class="chart-h">Gula darah</p><p class="note" id="gluavg"></p>
+            <div class="chart" id="glufig" role="img" aria-label="Grafik gula darah 7 hari"></div>
+          </div>
         </div>
-        <div class="card">
-          <h2>Ringkasan 7 hari</h2>
-          <p class="muted" style="font-size:15px;margin-top:4px">25 November – 1 Desember 2026 (data contoh)</p>
-          <p class="chart-h">Tekanan darah</p><p class="note" id="bpavg"></p>
-          <div class="chart" id="bpfig" role="img" aria-label="Grafik tekanan darah 7 hari"></div>
-          <p class="chart-h">Gula darah</p><p class="note" id="gluavg"></p>
-          <div class="chart" id="glufig" role="img" aria-label="Grafik gula darah 7 hari"></div>
-        </div>
-      </div>
-      <div class="dcol">
-        <div class="card">
-          <h2>Jadwal obat</h2>
-          <p class="muted" style="font-size:15px;margin-top:4px">Selasa, 1 Desember 2026</p>
-          <div class="med" id="med"></div>
-        </div>
-        <div class="card">
-          <h2>Riwayat SOS</h2>
-          <p class="muted" style="font-size:15px;margin-top:4px">Peringatan terakhir yang dikirim.</p>
-          <ul class="hist" id="hist1"></ul>
-          <a class="btn ghost block" href="#sos">Buka halaman SOS</a>
+        <div class="dcol">
+          <div class="card">
+            <h2>Jadwal obat</h2>
+            <p class="muted" style="font-size:15px;margin-top:4px" id="medday"></p>
+            <div class="med" id="med"></div>
+            <details style="margin-top:16px"><summary class="linkbtn">Tambah obat</summary>
+              <form class="fl" id="obatf" style="margin-top:12px" novalidate>
+                <label for="o-jam">Jam minum<input id="o-jam" type="time" value="07:00"></label>
+                <label for="o-nama">Nama obat<input id="o-nama" placeholder="Contoh: Obat tekanan darah"></label>
+                <label for="o-ket">Aturan minum<input id="o-ket" placeholder="1 tablet, sesudah makan"></label>
+                <button class="btn" type="submit">Simpan obat</button>
+                <p class="msg" id="obatmsg" role="status"></p>
+              </form>
+            </details>
+          </div>
+          <div class="card">
+            <h2>Riwayat SOS</h2>
+            <p class="muted" style="font-size:15px;margin-top:4px">Peringatan terakhir.</p>
+            <ul class="hist" id="hist1"></ul>
+            <a class="btn ghost block" href="#sos">Buka halaman SOS</a>
+          </div>
+          <div class="card">
+            <h2>Anggota keluarga</h2>
+            <p class="muted" style="font-size:15px;margin-top:4px">Yang bisa melihat dashboard ini.</p>
+            <ul class="hist" id="anggota"></ul>
+            <form class="fl" id="undangf" novalidate>
+              <label for="u-email">Undang lewat email<input id="u-email" type="email" placeholder="email@contoh.com"></label>
+              <label for="u-hub">Hubungan<input id="u-hub" placeholder="Anak, menantu, cucu"></label>
+              <button class="btn ghost" type="submit">Undang</button>
+              <p class="msg" id="undangmsg" role="status"></p>
+            </form>
+          </div>
         </div>
       </div>
     </div>
@@ -478,28 +568,29 @@ svg text{font-family:Nunito,sans-serif}
       <div class="card sosmain">
         <button class="sosbtn" id="sosbtn" aria-describedby="sosstate">SOS</button>
         <h2 id="sostitle">Tekan sekali untuk meminta bantuan</h2>
-        <div class="sosstate" id="sosstate" aria-live="assertive"><span class="chip"><svg class="ico"><use href="#i-pin"/></svg>Lokasi aktif: Jl. Melati No. 12</span></div>
+        <div class="sosstate" id="sosstate" aria-live="assertive"></div>
         <div class="how">
           <h3 style="font-size:22px">Cara kerja</h3>
           <ol><li>Tekan tombol SOS satu kali.</li><li>Hitung mundur 5 detik, dan Anda bisa membatalkannya.</li><li>Keluarga dan kontak darurat menerima peringatan beserta lokasi.</li></ol>
-          <p class="note" style="margin-top:14px">Ini versi demo: tidak ada pesan yang benar-benar dikirim. Dalam keadaan darurat, hubungi 112.</p>
+          <p class="note" style="margin-top:14px">Pengiriman pesan ke kontak belum aktif: peringatan baru tercatat di riwayat dan terlihat oleh keluarga di dashboard. Dalam keadaan darurat, hubungi 112.</p>
         </div>
       </div>
       <div class="dcol">
         <div class="card">
           <h2>Kontak darurat</h2>
-          <p class="muted" style="margin-top:6px">Menerima peringatan SOS dan lokasi Anda.</p>
+          <p class="muted" style="margin-top:6px" id="kontaksub">Menerima peringatan SOS dan lokasi.</p>
           <div id="contacts" style="margin-top:8px"></div>
-          <form class="addf" id="addf" hidden>
-            <input id="c-name" placeholder="Nama" aria-label="Nama kontak" required>
+          <form class="addf" id="addf" hidden novalidate>
+            <input id="c-name" placeholder="Nama" aria-label="Nama kontak">
             <input id="c-rel" placeholder="Hubungan, misalnya Cucu" aria-label="Hubungan">
-            <input id="c-tel" type="tel" placeholder="Nomor telepon" aria-label="Nomor telepon" required>
+            <input id="c-tel" type="tel" placeholder="Nomor telepon" aria-label="Nomor telepon">
             <div class="row" style="margin-top:4px"><button class="btn" type="submit">Simpan kontak</button><button class="btn ghost" type="button" id="addcancel">Batal</button></div>
+            <p class="msg" id="addmsg" role="status"></p>
           </form>
           <button class="btn block" id="addbtn" style="margin-top:16px"><svg class="ico"><use href="#i-plus"/></svg>Tambah kontak darurat</button>
         </div>
         <div class="card">
-          <div class="hrow"><div><h2>Riwayat SOS</h2><p class="muted" style="margin-top:6px">Kapan peringatan terakhir dikirim.</p></div></div>
+          <h2>Riwayat SOS</h2><p class="muted" style="margin-top:6px">Kapan peringatan terakhir dikirim.</p>
           <ul class="hist" id="hist2" style="margin-bottom:0"></ul>
         </div>
       </div>
@@ -508,202 +599,423 @@ svg text{font-family:Nunito,sans-serif}
 </section>
 </main>
 
+
 <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c260-30 460-10 720 4 260 14 500-40 720-20v42H0z" fill="currentColor"/></svg></div>
 <div class="wavefoot">Lebih dekat, lebih peduli, lebih tenang bersama Seniora.</div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
+// ---- koneksi Supabase (kunci publishable memang aman dipasang di browser; data dilindungi RLS) ----
+const SUPABASE_URL='https://hechazupctqwplrlqdzj.supabase.co';
+const SUPABASE_KEY='sb_publishable_AwgpZuDGVN1_YhUpOEGlag_IftdZsn4';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const $=s=>document.querySelector(s);
-const rp=n=>'Rp '+n.toLocaleString('id-ID');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-const DOW=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const DOWS=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fromIso=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const tglP=d=>`${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+const jamS=d=>pad(d.getHours())+'.'+pad(d.getMinutes());
+const waktu=ts=>{const d=new Date(ts);return `${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}, ${jamS(d)}`};
+const ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const msg=(el,t,err)=>{el.textContent=t||'';el.classList.toggle('err',!!err)};
+const busy=(b,on)=>{b.disabled=on;b.classList.toggle('loading',on)};
+const ERR={'Invalid login credentials':'Email atau password salah.','Email not confirmed':'Email belum dikonfirmasi. Cek kotak masuk email Anda.','User already registered':'Email ini sudah terdaftar. Silakan masuk.'};
+const errText=e=>{const m=e?.message||String(e);for(const k in ERR)if(m.includes(k))return ERR[k];if(/rate limit/i.test(m))return 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.';if(/fetch/i.test(m))return 'Tidak bisa terhubung ke server. Periksa koneksi internet.';return m};
 
-// ---- data (ganti dengan data asli) ----
-const LAYANAN=[
- {id:'harian',nama:'Pendamping harian',desc:'Menemani makan, jalan santai, dan aktivitas harian di rumah.',harga:35000,icon:'i-user'},
- {id:'perawat',nama:'Perawat kunjungan',desc:'Membantu cek tekanan darah dan gula darah, serta mengingatkan jadwal obat.',harga:60000,icon:'i-heart'},
- {id:'dokter',nama:'Dokter panggilan',desc:'Konsultasi dengan dokter langsung di rumah.',harga:0,icon:'i-plus-house',soon:true}];
-const PENDAMPING=[
- {id:'ar',nama:'Aulia Rahmawati',kampus:'Universitas Nusantara Sehat',studi:'S1 Keperawatan, semester 7',ok:true},
- {id:'dp',nama:'Dimas Prasetyo',kampus:'Politeknik Kesehatan Cendana',studi:'D3 Keperawatan, semester 5',ok:true},
- {id:'np',nama:'Nabila Putri',kampus:'Institut Kesehatan Pelita Bangsa',studi:'S1 Kebidanan, semester 6',ok:true},
- {id:'rh',nama:'Rizky Hidayat',kampus:'Akademi Keperawatan Mawar Putih',studi:'D3 Keperawatan, semester 3',ok:false}];
-const JAM=['07.00','09.00','13.00'],DUR=[2,4,8];
-const LANSIA='Ibu Sari Wulandari',ALAMAT='Jl. Melati No. 12',BIAYA_LAYANAN=10000;
-const DAYS=['Rab','Kam','Jum','Sab','Min','Sen','Sel'];
-const BP=[[128,82],[132,85],[126,80],[138,88],[130,84],[124,79],[127,81]];
-const GLU=[104,110,98,118,106,102,100];
-const MED=[{jam:'07.00',nama:'Obat tekanan darah',ket:'1 tablet, sesudah sarapan',done:true},{jam:'13.00',nama:'Obat gula darah',ket:'1 tablet, sesudah makan siang',done:false},{jam:'19.00',nama:'Vitamin',ket:'1 kapsul, sesudah makan malam',done:false}];
-const KONTAK=[{nama:'Rina Wulandari',ket:'Anak',tel:'0812-0000-0001'},{nama:'Bagas Santoso',ket:'Menantu',tel:'0812-0000-0002'},{nama:'Aulia Rahmawati',ket:'Pendamping bertugas hari ini',tel:'0812-0000-0003'},{nama:'Layanan darurat',ket:'Nomor 112',tel:'112',em:true}];
-const HIST=[{ok:true,t:'12 November 2026, 06.42',d:'Terkirim ke 3 kontak. Rina menerima dan menelepon kembali.'},{ok:false,t:'2 Oktober 2026, 15.10',d:'Dibatalkan dalam hitung mundur. Tidak ada peringatan terkirim.'},{ok:true,t:'19 September 2026, 21.30',d:'Terkirim ke 3 kontak. Bagas tiba dalam 15 menit.'}];
-let act={jenis:'Jalan pagi',ket:'30 menit, bersama Aulia R.'};
+const JAM=['07.00','09.00','13.00','16.00'],DUR=[2,4,8];
+const tomorrow=addDays(today(),1);
+const S={session:null,profile:null,lansia:[],cur:null,layanan:[],pendamping:[],
+  pick:{svc:'harian',date:tomorrow,jam:'09.00',dur:4,cg:null},calMonth:new Date(tomorrow.getFullYear(),tomorrow.getMonth(),1),
+  order:null,after:null,mode:'masuk',data:null,kontak:[],sos:[]};
 
-const st={svc:'harian',day:3,jam:'09.00',dur:4,cg:'ar',order:null,seq:42};
-const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
-const tgl=d=>`${HARI[new Date(2026,11,d).getDay()]}, ${d} Desember 2026`;
-const svcOf=()=>LAYANAN.find(l=>l.id===st.svc);
-const cgOf=()=>PENDAMPING.find(p=>p.id===st.cg);
-
-// ---- router ----
-const ROUTES=['beranda','pesan','konfirmasi','dashboard','sos'];
+// ---------- router ----------
+const ROUTES=['beranda','masuk','pesan','konfirmasi','dashboard','sos'];
+const PRIVATE={pesan:'memesan pendamping',konfirmasi:'melihat pesanan',dashboard:'membuka Dashboard Keluarga',sos:'memakai Tombol SOS'};
+let ready=false;
 function route(){
-  let r=(location.hash||'#beranda').slice(1);
-  if(r==='layanan'){r='beranda'}
+  if(!ready)return;
+  let r=(location.hash||'#beranda').slice(1);const toLayanan=r==='layanan';
+  if(toLayanan)r='beranda';
   if(!ROUTES.includes(r))r='beranda';
-  if(r==='konfirmasi'&&!st.order){r='pesan'}
+  if(PRIVATE[r]&&!S.session){S.after=r;$('#authlead').textContent=`Masuk dulu untuk ${PRIVATE[r]}.`;r='masuk';history.replaceState(null,'','#masuk')}
+  else if(r==='masuk'&&S.session&&S.mode!=='reset'){r=S.after||'dashboard';S.after=null;history.replaceState(null,'','#'+r)}
+  if(r==='konfirmasi'&&!S.order){r='pesan';history.replaceState(null,'','#pesan')}
   ROUTES.forEach(x=>$('#v-'+x).hidden=x!==r);
-  document.querySelectorAll('.links a').forEach(a=>{a.classList.toggle('on',a.dataset.r===r);a.toggleAttribute('aria-current',a.dataset.r===r)});
+  document.querySelectorAll('.links a[data-r]').forEach(a=>{a.classList.toggle('on',a.dataset.r===r);a.toggleAttribute('aria-current',a.dataset.r===r)});
   $('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
-  if(r==='dashboard')drawCharts();
-  if(location.hash==='#layanan'){setTimeout(()=>$('#layanan').scrollIntoView(),0)}else window.scrollTo(0,0);
+  if(r==='pesan')loadPesan();
+  if(r==='konfirmasi')renderOk();
+  if(r==='dashboard')loadDash();
+  if(r==='sos')loadSOS();
+  if(r==='masuk')setMode(S.mode);
+  if(toLayanan)setTimeout(()=>$('#layanan').scrollIntoView(),0);else window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 $('#burger').onclick=()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>8),{passive:true});
 
-// ---- pesan ----
-function renderPesan(){
-  $('#svc').innerHTML=LAYANAN.map(l=>`<button class="card svcc ${st.svc===l.id?'sel':''}" data-s="${l.id}" ${l.soon?'disabled':''} aria-pressed="${st.svc===l.id}">
-    <span class="fi"><svg class="ico"><use href="#${l.icon}"/></svg></span><h3>${l.nama}</h3><p>${l.desc}</p>
-    <span class="ft"><span>${l.soon?'Segera hadir':'Mulai '+rp(l.harga)+' per jam'}</span>${st.svc===l.id?'<span style="display:flex;gap:4px;align-items:center"><svg class="ico" style="width:18px"><use href="#i-check"/></svg>Dipilih</span>':''}</span></button>`).join('');
-  let h=DOW.slice(1).concat('Min').map(d=>`<span class="dw">${d}</span>`).join('');
-  const off=(new Date(2026,11,1).getDay()+6)%7;
-  h+='<span></span>'.repeat(off);
-  for(let d=1;d<=31;d++)h+=`<button data-d="${d}" class="${st.day===d?'sel':''}" ${d<2?'disabled title="Minimal H+1"':''} aria-label="${tgl(d)}" aria-pressed="${st.day===d}">${d}</button>`;
-  $('#cal').innerHTML=h;
-  $('#calsel').textContent='Dipilih: '+tgl(st.day);
-  $('#jam').innerHTML=JAM.map(j=>`<button class="opt ${st.jam===j?'sel':''}" data-j="${j}" aria-pressed="${st.jam===j}">${j}</button>`).join('');
-  $('#dur').innerHTML=DUR.map(d=>`<button class="opt ${st.dur===d?'sel':''}" data-u="${d}" aria-pressed="${st.dur===d}">${d} jam</button>`).join('');
-  $('#cgs').innerHTML=PENDAMPING.map(p=>`<div class="card cg ${st.cg===p.id?'sel':''}">
-    <div class="top"><span class="ava">${ini(p.nama)}</span><h3>${p.nama}</h3></div>
-    <div><div class="lbl">Kampus</div><div class="val">${p.kampus}</div></div>
-    <div><div class="lbl">Bidang studi</div><div class="val">${p.studi}</div></div>
-    <div>${p.ok?'<span class="chip"><svg class="ico"><use href="#i-shield"/></svg>Terverifikasi</span>':'<span class="chip wait"><svg class="ico"><use href="#i-clock"/></svg>Menunggu verifikasi</span>'}</div>
-    ${p.ok?`<button class="btn ${st.cg===p.id?'':'ghost'} block" data-c="${p.id}" aria-pressed="${st.cg===p.id}">${st.cg===p.id?'Dipilih':'Pilih pendamping'}</button>`:'<button class="btn block" disabled>Belum bisa dipilih</button>'}</div>`).join('');
-  const s=svcOf(),c=cgOf();
-  $('#sumdl').innerHTML=[['Layanan',s.nama],['Tanggal',tgl(st.day)],['Jam dan durasi',`${st.jam} WIB, ${st.dur} jam`],['Pendamping',c.nama]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  $('#sumtot').textContent=rp(s.harga*st.dur);
+// ---------- auth ----------
+function nav(){
+  const on=!!S.session;
+  $('#navmasuk').hidden=on;$('#navkeluar').hidden=!on;$('#navuser').hidden=!on;
+  $('#navuser').textContent=S.profile?.nama||S.session?.user?.email||'';
 }
-$('#v-pesan').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.s)st.svc=b.dataset.s;else if(b.dataset.d)st.day=+b.dataset.d;else if(b.dataset.j)st.jam=b.dataset.j;else if(b.dataset.u)st.dur=+b.dataset.u;else if(b.dataset.c)st.cg=b.dataset.c;else return;
-  renderPesan();
+async function loadProfile(){
+  const {data}=await sb.from('profiles').select('nama,telepon,peran').eq('id',S.session.user.id).maybeSingle();
+  S.profile=data;
+}
+async function loadLansia(){
+  const {data}=await sb.from('lansia').select('id,nama,alamat').order('created_at');
+  S.lansia=data||[];
+  let saved=null;try{saved=localStorage.getItem('seniora-lansia')}catch(e){}
+  S.cur=S.lansia.find(l=>l.id===saved)||S.lansia[0]||null;
+}
+function setCur(id){S.cur=S.lansia.find(l=>l.id===id)||S.cur;try{localStorage.setItem('seniora-lansia',S.cur?.id||'')}catch(e){}}
+
+sb.auth.onAuthStateChange((ev,session)=>{
+  S.session=session;
+  setTimeout(async()=>{
+    if(ev==='PASSWORD_RECOVERY'){S.mode='reset';location.hash='#masuk'}
+    if(session){await Promise.all([loadProfile(),loadLansia()])}
+    else{S.profile=null;S.lansia=[];S.cur=null;S.order=null;S.data=null}
+    nav();
+    if(!ready){ready=true;route();return}
+    if(ev==='SIGNED_IN'&&location.hash==='#masuk'){route();return}
+    if(ev==='SIGNED_OUT')route();
+  },0);
 });
-$('#lanjut').onclick=()=>{
-  const s=svcOf(),c=cgOf(),now=new Date();
-  const hh=String(now.getHours()).padStart(2,'0')+'.'+String(now.getMinutes()).padStart(2,'0');
-  st.order={s,c,day:st.day,jam:st.jam,dur:st.dur,no:'SNR-20261201-'+String(st.seq++).padStart(4,'0'),dibuat:hh};
-  renderOk();location.hash='#konfirmasi';
+$('#navkeluar').onclick=async e=>{e.preventDefault();await sb.auth.signOut();location.hash='#beranda'};
+
+function setMode(m){
+  S.mode=m;
+  document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('#tabs').hidden=m==='reset';
+  document.querySelectorAll('#authf [data-only]').forEach(el=>el.hidden=!el.dataset.only.split(' ').includes(m));
+  $('#authsubmit').textContent={masuk:'Masuk',daftar:'Daftar',reset:'Simpan password baru'}[m];
+  $('#authtitle').textContent={masuk:'Masuk ke Seniora',daftar:'Daftar akun Seniora',reset:'Atur password baru'}[m];
+  $('#a-pass').autocomplete=m==='masuk'?'current-password':'new-password';
+  msg($('#authmsg'),'');
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('#authf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const m=S.mode,em=$('#a-email').value.trim(),pw=$('#a-pass').value,out=$('#authmsg'),btn=$('#authsubmit');
+  if(m!=='reset'&&!/^\S+@\S+\.\S+$/.test(em)){msg(out,'Tulis alamat email yang benar.',true);$('#a-email').focus();return}
+  if(pw.length<6){msg(out,'Password minimal 6 karakter.',true);$('#a-pass').focus();return}
+  if(m==='daftar'&&!$('#a-nama').value.trim()){msg(out,'Tulis nama lengkap Anda.',true);$('#a-nama').focus();return}
+  busy(btn,true);msg(out,'');
+  try{
+    if(m==='masuk'){
+      const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;
+    }else if(m==='daftar'){
+      const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{nama:$('#a-nama').value.trim(),telepon:$('#a-tel').value.trim()},emailRedirectTo:location.origin+location.pathname}});
+      if(error)throw error;
+      if(!data.session){setMode('masuk');msg(out,'Akun dibuat. Buka email Anda dan klik link konfirmasi, lalu masuk di sini.')}
+    }else{
+      const {error}=await sb.auth.updateUser({password:pw});if(error)throw error;
+      S.mode='masuk';$('#a-pass').value='';location.hash='#dashboard';
+    }
+  }catch(err){msg(out,errText(err),true)}
+  busy(btn,false);
+});
+$('#lupa').onclick=async()=>{
+  const em=$('#a-email').value.trim(),out=$('#authmsg');
+  if(!/^\S+@\S+\.\S+$/.test(em)){msg(out,'Tulis email Anda dulu, lalu klik "Lupa password?" lagi.',true);$('#a-email').focus();return}
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+  msg(out,error?errText(error):'Link untuk mengatur ulang password sudah dikirim ke email Anda.',!!error);
 };
 
-// ---- konfirmasi ----
-function renderOk(){
-  const o=st.order;if(!o)return;const sub=o.s.harga*o.dur,first=o.c.nama.split(' ')[0];
-  $('#okmsg').textContent=`${first} akan menerima pesanan ini. Kami kabarkan begitu ia mengonfirmasi jadwal.`;
-  $('#okmeta').textContent=`Nomor pesanan ${o.no}, dibuat 1 Desember 2026`;
-  $('#okkv').innerHTML=[['Layanan',o.s.nama],['Tanggal',tgl(o.day)],['Jam dan durasi',`${o.jam} WIB, ${o.dur} jam`],['Alamat layanan',ALAMAT],['Lansia',LANSIA]].map(([a,b])=>`<div><div class="lbl">${a}</div><div class="val">${b}</div></div>`).join('');
-  $('#okwho').innerHTML=`<span class="ava">${ini(o.c.nama)}</span><div><h3>${o.c.nama}</h3><div>${o.c.studi}</div><div class="lbl">${o.c.kampus}</div></div><span class="chip"><svg class="ico"><use href="#i-shield"/></svg>Terverifikasi</span>`;
-  $('#oktl').innerHTML=`<li><span class="d done"><svg class="ico"><use href="#i-check"/></svg></span><div><b>Pesanan dibuat</b><span>1 Desember 2026, ${o.dibuat}</span></div></li>
-   <li><span class="d"><svg class="ico"><use href="#i-clock"/></svg></span><div><b>Menunggu konfirmasi pendamping</b><span>Anda akan menerima pemberitahuan.</span></div></li>
-   <li><span class="d"><svg class="ico"><use href="#i-cal"/></svg></span><div><b>Pendamping datang sesuai jadwal</b><span>${tgl(o.day)}, ${o.jam} WIB</span></div></li>`;
-  $('#okbill').innerHTML=`<div class="ln"><span>${o.s.nama}, ${o.dur} jam × ${rp(o.s.harga)}</span><b>${rp(sub)}</b></div><div class="ln"><span>Biaya layanan</span><b>${rp(BIAYA_LAYANAN)}</b></div><div class="tot"><b style="font-size:17px;color:var(--ink)">Total</b><b>${rp(sub+BIAYA_LAYANAN)}</b></div>`;
+// ---------- pesan ----------
+const svcOf=()=>S.layanan.find(l=>l.id===S.pick.svc);
+const cgOf=id=>S.pendamping.find(p=>p.id===(id||S.pick.cg));
+async function loadPesan(){
+  if(!S.layanan.length){
+    const [a,b]=await Promise.all([sb.from('layanan').select('*').order('urutan'),sb.from('pendamping').select('id,nama,kampus,studi,terverifikasi').order('created_at')]);
+    if(a.error||b.error){$('#svc').innerHTML=`<p class="empty">${esc(errText(a.error||b.error))}</p>`;return}
+    S.layanan=a.data;S.pendamping=b.data;
+    if(!S.layanan.find(l=>l.id===S.pick.svc&&l.aktif))S.pick.svc=(S.layanan.find(l=>l.aktif)||{}).id;
+    S.pick.cg=(S.pendamping.find(p=>p.terverifikasi)||{}).id||null;
+  }
+  renderPesan();
 }
+function renderPesan(){
+  const P=S.pick;
+  $('#svc').innerHTML=S.layanan.map(l=>`<button class="card svcc ${P.svc===l.id?'sel':''}" data-s="${esc(l.id)}" ${l.aktif?'':'disabled'} aria-pressed="${P.svc===l.id}">
+    <span class="fi"><svg class="ico"><use href="#${esc(l.ikon)}"/></svg></span><h3>${esc(l.nama)}</h3><p>${esc(l.deskripsi)}</p>
+    <span class="ft"><span>${l.aktif?'Mulai '+rp(l.harga_per_jam)+' per jam':'Segera hadir'}</span>${P.svc===l.id?'<span style="display:flex;gap:4px;align-items:center"><svg class="ico" style="width:18px"><use href="#i-check"/></svg>Dipilih</span>':''}</span></button>`).join('');
+  const M=S.calMonth,y=M.getFullYear(),mo=M.getMonth(),days=new Date(y,mo+1,0).getDate();
+  $('#calmonth').textContent=`${BULAN[mo]} ${y}`;
+  const first=new Date(tomorrow.getFullYear(),tomorrow.getMonth(),1);
+  $('#calprev').disabled=M<=first;$('#calnext').disabled=(y-first.getFullYear())*12+mo-first.getMonth()>=2;
+  let h=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>`<span class="dw">${d}</span>`).join('');
+  h+='<span></span>'.repeat((new Date(y,mo,1).getDay()+6)%7);
+  for(let d=1;d<=days;d++){const dt=new Date(y,mo,d),sel=iso(dt)===iso(P.date);
+    h+=`<button data-d="${iso(dt)}" class="${sel?'sel':''}" ${dt<tomorrow?'disabled':''} aria-label="${tglP(dt)}" aria-pressed="${sel}">${d}</button>`}
+  $('#cal').innerHTML=h;
+  $('#calsel').textContent='Dipilih: '+tglP(P.date);
+  $('#jam').innerHTML=JAM.map(j=>`<button class="opt ${P.jam===j?'sel':''}" data-j="${j}" aria-pressed="${P.jam===j}">${j}</button>`).join('');
+  $('#dur').innerHTML=DUR.map(d=>`<button class="opt ${P.dur===d?'sel':''}" data-u="${d}" aria-pressed="${P.dur===d}">${d} jam</button>`).join('');
+  $('#cgs').innerHTML=S.pendamping.map(p=>`<div class="card cg ${P.cg===p.id?'sel':''}">
+    <div class="top"><span class="ava">${esc(ini(p.nama))}</span><h3>${esc(p.nama)}</h3></div>
+    <div><div class="lbl">Kampus</div><div class="val">${esc(p.kampus)}</div></div>
+    <div><div class="lbl">Bidang studi</div><div class="val">${esc(p.studi)}</div></div>
+    <div>${p.terverifikasi?'<span class="chip"><svg class="ico"><use href="#i-shield"/></svg>Terverifikasi</span>':'<span class="chip wait"><svg class="ico"><use href="#i-clock"/></svg>Menunggu verifikasi</span>'}</div>
+    ${p.terverifikasi?`<button class="btn ${P.cg===p.id?'':'ghost'} block" data-c="${esc(p.id)}" aria-pressed="${P.cg===p.id}">${P.cg===p.id?'Dipilih':'Pilih pendamping'}</button>`:'<button class="btn block" disabled>Belum bisa dipilih</button>'}</div>`).join('')||'<p class="empty">Belum ada pendamping.</p>';
+  const s=svcOf(),c=cgOf();
+  $('#sumdl').innerHTML=[['Untuk',S.cur?S.cur.nama:'Belum ada profil orang tua'],['Layanan',s?s.nama:'-'],['Tanggal',tglP(P.date)],['Jam dan durasi',`${P.jam} WIB, ${P.dur} jam`],['Pendamping',c?c.nama:'-']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+  $('#sumtot').textContent=rp((s?s.harga_per_jam:0)*P.dur);
+  $('#lanjut').textContent=S.cur?'Buat pesanan':'Tambah profil orang tua dulu';
+}
+$('#v-pesan').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled||b.id==='lanjut')return;const P=S.pick;
+  if(b.dataset.s)P.svc=b.dataset.s;else if(b.dataset.d)P.date=fromIso(b.dataset.d);else if(b.dataset.j)P.jam=b.dataset.j;else if(b.dataset.u)P.dur=+b.dataset.u;else if(b.dataset.c)P.cg=b.dataset.c;
+  else if(b.id==='calprev')S.calMonth=new Date(S.calMonth.getFullYear(),S.calMonth.getMonth()-1,1);
+  else if(b.id==='calnext')S.calMonth=new Date(S.calMonth.getFullYear(),S.calMonth.getMonth()+1,1);else return;
+  msg($('#pesanmsg'),'');renderPesan();
+});
+$('#lanjut').onclick=async()=>{
+  if(!S.cur){location.hash='#dashboard';return}
+  const P=S.pick,btn=$('#lanjut');
+  if(!P.cg||!P.svc){msg($('#pesanmsg'),'Pilih layanan dan pendamping dulu.',true);return}
+  busy(btn,true);
+  const {data,error}=await sb.from('pesanan').insert({lansia_id:S.cur.id,pendamping_id:P.cg,layanan_id:P.svc,tanggal:iso(P.date),jam_mulai:P.jam,durasi_jam:P.dur}).select('*').single();
+  busy(btn,false);
+  if(error){msg($('#pesanmsg'),errText(error),true);return}
+  S.order=data;location.hash='#konfirmasi';
+};
 
-// ---- dashboard ----
+// ---------- konfirmasi ----------
+function renderOk(){
+  const o=S.order;if(!o)return;
+  const s=S.layanan.find(l=>l.id===o.layanan_id)||{nama:o.layanan_id},c=cgOf(o.pendamping_id)||{nama:'Pendamping'},l=S.lansia.find(x=>x.id===o.lansia_id)||{nama:'-',alamat:'-'};
+  const batal=o.status==='dibatalkan',first=c.nama.split(' ')[0],tg=fromIso(o.tanggal);
+  $('#okpill').textContent=batal?'Pesanan dibatalkan':'Pesanan berhasil';
+  $('#okh1').textContent=batal?'Pesanan Sudah Dibatalkan':'Pesanan Anda Sudah Kami Terima';
+  $('#okic').innerHTML=`<svg class="ico"><use href="#${batal?'i-x':'i-check'}"/></svg>`;
+  $('#okmsg').textContent=batal?'Pendamping tidak akan datang untuk jadwal ini.':`${first} akan menerima pesanan ini. Kami kabarkan begitu ia mengonfirmasi jadwal.`;
+  $('#okmeta').textContent=`Nomor pesanan ${o.nomor}, dibuat ${waktu(o.created_at)}`;
+  $('#okkv').innerHTML=[['Layanan',s.nama],['Tanggal',tglP(tg)],['Jam dan durasi',`${o.jam_mulai} WIB, ${o.durasi_jam} jam`],['Alamat layanan',l.alamat||'-'],['Lansia',l.nama]].map(([a,b])=>`<div><div class="lbl">${a}</div><div class="val">${esc(b)}</div></div>`).join('');
+  $('#okwho').innerHTML=`<span class="ava">${esc(ini(c.nama))}</span><div><h3>${esc(c.nama)}</h3><div>${esc(c.studi||'')}</div><div class="lbl">${esc(c.kampus||'')}</div></div><span class="chip"><svg class="ico"><use href="#i-shield"/></svg>Terverifikasi</span>`;
+  $('#oktl').innerHTML=`<li><span class="d done"><svg class="ico"><use href="#i-check"/></svg></span><div><b>Pesanan dibuat</b><span>${waktu(o.created_at)}</span></div></li>
+   <li><span class="d ${o.status==='dikonfirmasi'?'done':''}"><svg class="ico"><use href="#i-clock"/></svg></span><div><b>${batal?'Dibatalkan':'Menunggu konfirmasi pendamping'}</b><span>${batal?'Pesanan tidak diteruskan.':'Status terlihat di halaman ini dan di dashboard.'}</span></div></li>
+   <li><span class="d"><svg class="ico"><use href="#i-cal"/></svg></span><div><b>Pendamping datang sesuai jadwal</b><span>${tglP(tg)}, ${esc(o.jam_mulai)} WIB</span></div></li>`;
+  $('#okbill').innerHTML=`<div class="ln"><span>${esc(s.nama)}, ${o.durasi_jam} jam × ${rp(o.harga_per_jam)}</span><b>${rp(o.harga_per_jam*o.durasi_jam)}</b></div><div class="ln"><span>Biaya layanan</span><b>${rp(o.biaya_layanan)}</b></div><div class="tot"><b style="font-size:17px;color:var(--ink)">Total</b><b>${rp(o.total)}</b></div>`;
+  $('#okcancel').hidden=batal;
+}
+let cancelArm=false;
+$('#okcancel').onclick=async()=>{
+  const b=$('#okcancel');
+  if(!cancelArm){cancelArm=true;b.textContent='Yakin? Klik sekali lagi untuk membatalkan';setTimeout(()=>{cancelArm=false;b.textContent='Batalkan pesanan ini'},4000);return}
+  cancelArm=false;b.textContent='Batalkan pesanan ini';
+  const {data,error}=await sb.from('pesanan').update({status:'dibatalkan'}).eq('id',S.order.id).select('*').single();
+  if(error){msg($('#okcmsg'),errText(error),true);return}
+  S.order=data;renderOk();msg($('#okcmsg'),'Pesanan dibatalkan.');
+};
+
+// ---------- dashboard ----------
+function renderLansiaSel(){
+  $('#lselwrap').innerHTML=S.lansia.length?`<label for="lsel" style="font-weight:800">Orang tua</label><select id="lsel">${S.lansia.map(l=>`<option value="${esc(l.id)}" ${l.id===S.cur?.id?'selected':''}>${esc(l.nama)}</option>`).join('')}</select><button class="linkbtn" id="addlansia" type="button">+ Tambah orang tua</button>`:'';
+}
+$('#lselwrap').addEventListener('change',e=>{if(e.target.id==='lsel'){setCur(e.target.value);loadDash()}});
+$('#lselwrap').addEventListener('click',e=>{if(e.target.id==='addlansia'){$('#nolansia').hidden=false;$('#dmain').hidden=true;$('#lansiacancel').hidden=false;$('#l-nama').focus()}});
+$('#lansiacancel').onclick=()=>{$('#nolansia').hidden=true;$('#dmain').hidden=false};
+$('#lansiaf').addEventListener('submit',async e=>{
+  e.preventDefault();const nm=$('#l-nama').value.trim(),al=$('#l-alamat').value.trim(),out=$('#lansiamsg');
+  if(!nm||!al){msg(out,'Nama dan alamat wajib diisi.',true);(nm?$('#l-alamat'):$('#l-nama')).focus();return}
+  const id=crypto.randomUUID();
+  const {error}=await sb.from('lansia').insert({id,nama:nm,alamat:al});
+  if(error){msg(out,errText(error),true);return}
+  e.target.reset();msg(out,'');await loadLansia();setCur(id);loadDash();
+});
+async function loadDash(){
+  if(!S.session)return;
+  renderLansiaSel();
+  const none=!S.cur;
+  $('#nolansia').hidden=!none;$('#dmain').hidden=none;$('#lansiacancel').hidden=true;
+  if(none){$('#dlead').textContent='Mulai dengan menambahkan profil orang tua yang ingin dipantau.';return}
+  $('#dlead').textContent=`Kondisi ${S.cur.nama}, ${tglP(today())}.`;
+  const id=S.cur.id,from=addDays(today(),-6);
+  const [c,j,h,a,k]=await Promise.all([
+    sb.from('catatan_kesehatan').select('*').eq('lansia_id',id).order('dicatat_pada',{ascending:false}).limit(60),
+    sb.from('jadwal_obat').select('*').eq('lansia_id',id).order('jam'),
+    sb.from('riwayat_sos').select('*').eq('lansia_id',id).order('dibuat_pada',{ascending:false}).limit(5),
+    sb.from('anggota_lansia').select('hubungan,user_id,profiles(nama)').eq('lansia_id',id),
+    sb.from('kontak_darurat').select('id').eq('lansia_id',id)]);
+  const obat=j.data||[];
+  const m=obat.length?await sb.from('minum_obat').select('jadwal_id').eq('tanggal',iso(today())).in('jadwal_id',obat.map(o=>o.id)):{data:[]};
+  S.data={c:c.data||[],obat,minum:new Set((m.data||[]).map(x=>x.jadwal_id)),sos:h.data||[],anggota:a.data||[],kontakN:(k.data||[]).length,from};
+  renderDash();
+}
 function renderDash(){
-  const n=BP.length-1,done=MED.filter(m=>m.done).length,sosToday=HIST[0]&&HIST[0].today&&HIST[0].ok;
-  $('#alert').className='alert'+(sosToday?' warn':'');
-  $('#alert').innerHTML=`<svg class="ico" style="flex:none"><use href="#${sosToday?'i-warn':'i-shield'}"/></svg><span>${sosToday?'Ada peringatan SOS (simulasi) hari ini. Hubungi Ibu Sari sekarang.':'Semua catatan pagi sudah masuk. Tidak ada peringatan SOS hari ini.'}</span>`;
-  const S=[['Tekanan darah terakhir',`${BP[n][0]}/${BP[n][1]}`,'mmHg, dicatat '+last],['Gula darah terakhir',GLU[n],'mg/dL, dicatat '+last],['Aktivitas hari ini',act.jenis,act.ket],['Obat hari ini',`${done} dari ${MED.length}`,'sudah diminum']];
-  $('#stats').innerHTML=S.map(([a,b,c],i)=>`<div class="card stat"><div class="lbl">${a}</div><div class="big" style="${i==2?'font-size:clamp(22px,2.2vw,28px)':''}">${esc(b)}</div><div class="note">${esc(c)}</div></div>`).join('');
-  const nx=MED.findIndex(m=>!m.done);
-  $('#med').innerHTML=MED.map((m,i)=>`<div class="mi ${i===nx?'next':''}"><svg class="ico"><use href="#i-pill"/></svg><div><b>${m.jam} · ${m.nama}</b><span>${m.ket}</span></div>
-   <button data-m="${i}" aria-label="${m.done?'Batalkan tanda sudah':'Tandai sudah diminum'}: ${m.nama}">${m.done?'<svg class="ico" style="width:16px"><use href="#i-check"/></svg>Sudah':i===nx?'<svg class="ico" style="width:16px"><use href="#i-clock"/></svg>Berikutnya':'Terjadwal'}</button></div>`).join('');
-  const avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
-  $('#bpavg').textContent=`Rata-rata ${avg(BP.map(b=>b[0]))}/${avg(BP.map(b=>b[1]))} mmHg`;
-  $('#gluavg').textContent=`Rata-rata ${avg(GLU)} mg/dL`;
+  const D=S.data;if(!D)return;
+  const t0=today(),isToday=ts=>new Date(ts)>=t0;
+  const sosT=D.sos.find(s=>isToday(s.dibuat_pada)&&s.status==='terkirim');
+  $('#alert').className='alert'+(sosT?' warn':'');
+  const pagi=D.c.some(x=>isToday(x.dicatat_pada));
+  $('#alert').innerHTML=`<svg class="ico" style="flex:none"><use href="#${sosT?'i-warn':'i-shield'}"/></svg><span>${sosT?`Ada peringatan SOS hari ini pukul ${jamS(new Date(sosT.dibuat_pada))}. Segera hubungi ${esc(S.cur.nama)}.`:(pagi?'Catatan hari ini sudah masuk. Tidak ada peringatan SOS hari ini.':'Belum ada catatan kondisi hari ini. Tidak ada peringatan SOS hari ini.')}</span>`;
+  const bp=D.c.find(x=>x.sistolik&&x.diastolik),gl=D.c.find(x=>x.gula_darah),ac=D.c.find(x=>x.aktivitas&&isToday(x.dicatat_pada));
+  const when=x=>(isToday(x.dicatat_pada)?'dicatat ':'dicatat '+new Date(x.dicatat_pada).getDate()+' '+BULAN[new Date(x.dicatat_pada).getMonth()].slice(0,3)+', ')+jamS(new Date(x.dicatat_pada));
+  const done=D.obat.filter(o=>D.minum.has(o.id)).length;
+  const Sx=[['Tekanan darah terakhir',bp?`${bp.sistolik}/${bp.diastolik}`:'–',bp?'mmHg, '+when(bp):'Belum ada catatan'],['Gula darah terakhir',gl?gl.gula_darah:'–',gl?'mg/dL, '+when(gl):'Belum ada catatan'],['Aktivitas hari ini',ac?ac.aktivitas:'–',ac?(ac.catatan||when(ac)):'Belum dicatat'],['Obat hari ini',D.obat.length?`${done} dari ${D.obat.length}`:'–',D.obat.length?'sudah diminum':'Belum ada jadwal obat']];
+  $('#stats').innerHTML=Sx.map(([a,b,c],i)=>`<div class="card stat"><div class="lbl">${a}</div><div class="big" style="${i==2?'font-size:clamp(22px,2.2vw,28px)':''}">${esc(b)}</div><div class="note">${esc(c)}</div></div>`).join('');
+  $('#medday').textContent=tglP(t0);
+  const nx=D.obat.findIndex(o=>!D.minum.has(o.id));
+  $('#med').innerHTML=D.obat.map((o,i)=>{const dn=D.minum.has(o.id);return `<div class="mi ${i===nx?'next':''}"><svg class="ico"><use href="#i-pill"/></svg><div><b>${esc(o.jam)} · ${esc(o.nama)}</b><span>${esc(o.keterangan)}</span></div>
+   <span style="grid-column:2;display:flex;align-items:center;justify-content:space-between;margin:-4px 0 -8px -4px"><button data-m="${esc(o.id)}" aria-label="${dn?'Batalkan tanda sudah':'Tandai sudah diminum'}: ${esc(o.nama)}">${dn?'<svg class="ico" style="width:16px"><use href="#i-check"/></svg>Sudah':i===nx?'<svg class="ico" style="width:16px"><use href="#i-clock"/></svg>Berikutnya':'Terjadwal'}</button><button class="x" data-del="${esc(o.id)}" aria-label="Hapus ${esc(o.nama)}">×</button></span></div>`}).join('')||'<p class="empty">Belum ada jadwal obat. Tambahkan di bawah.</p>';
+  $('#hist1').innerHTML=histHTML(D.sos);
+  $('#anggota').innerHTML=D.anggota.map(a=>`<li><svg class="ico"><use href="#i-user"/></svg><div><b>${esc(a.profiles?.nama||'Anggota')}${a.user_id===S.session.user.id?' (Anda)':''}</b><span>${esc(a.hubungan)}</span></div></li>`).join('');
+  // grafik 7 hari
+  const days=[...Array(7)].map((_,i)=>addDays(D.from,i));
+  const per=days.map(d=>{const k=iso(d);return D.c.filter(x=>iso(new Date(x.dicatat_pada))===k)});
+  const pickV=(arr,f)=>{const x=arr.find(f);return x||null};
+  S.chart={labels:days.map(d=>DOWS[d.getDay()]),
+    sys:per.map(a=>{const x=pickV(a,y=>y.sistolik);return x?x.sistolik:null}),
+    dia:per.map(a=>{const x=pickV(a,y=>y.diastolik);return x?x.diastolik:null}),
+    glu:per.map(a=>{const x=pickV(a,y=>y.gula_darah);return x?x.gula_darah:null})};
+  $('#range7').textContent=`${days[0].getDate()} ${BULAN[days[0].getMonth()]} – ${days[6].getDate()} ${BULAN[days[6].getMonth()]} ${days[6].getFullYear()}`;
+  const avg=a=>{const v=a.filter(x=>x!=null);return v.length?Math.round(v.reduce((p,q)=>p+q,0)/v.length):null};
+  const as=avg(S.chart.sys),ad=avg(S.chart.dia),ag=avg(S.chart.glu);
+  $('#bpavg').textContent=as?`Rata-rata ${as}/${ad} mmHg`:'';
+  $('#gluavg').textContent=ag?`Rata-rata ${ag} mg/dL`:'';
   drawCharts();
 }
-let last='07.15';
-$('#med').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;MED[b.dataset.m].done=!MED[b.dataset.m].done;renderDash()});
-$('#catat').addEventListener('submit',e=>{
+const histHTML=list=>list.slice(0,3).map(x=>`<li><svg class="ico"><use href="#${x.status==='terkirim'?'i-shield':'i-x'}"/></svg><div><b>${waktu(x.dibuat_pada)}</b><span>${esc(x.keterangan)}</span></div></li>`).join('')||'<li class="empty">Belum pernah ada peringatan SOS.</li>';
+$('#med').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m){const id=b.dataset.m,t=iso(today());b.disabled=true;
+    const r=S.data.minum.has(id)?await sb.from('minum_obat').delete().eq('jadwal_id',id).eq('tanggal',t):await sb.from('minum_obat').insert({jadwal_id:id,tanggal:t});
+    if(!r.error){S.data.minum.has(id)?S.data.minum.delete(id):S.data.minum.add(id)}
+    renderDash();return}
+  if(b.dataset.del){
+    if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Hapus?';b.style.width='auto';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='×';b.style.width=''}},4000);return}
+    const {error}=await sb.from('jadwal_obat').delete().eq('id',b.dataset.del);
+    if(error){msg($('#obatmsg'),errText(error),true);return}
+    loadDash()}
+});
+$('#obatf').addEventListener('submit',async e=>{
+  e.preventDefault();const jam=$('#o-jam').value,nm=$('#o-nama').value.trim(),out=$('#obatmsg');
+  if(!jam||!nm){msg(out,'Jam dan nama obat wajib diisi.',true);return}
+  const {error}=await sb.from('jadwal_obat').insert({lansia_id:S.cur.id,jam:jam.replace(':','.'),nama:nm,keterangan:$('#o-ket').value.trim()});
+  if(error){msg(out,errText(error),true);return}
+  e.target.reset();$('#o-jam').value='07:00';msg(out,'Obat ditambahkan.');loadDash();
+});
+$('#catat').addEventListener('submit',async e=>{
   e.preventDefault();
-  const sy=+$('#f-sys').value,di=+$('#f-dia').value,gl=+$('#f-glu').value,msg=$('#savedmsg');
-  if((sy&&(sy<60||sy>250))||(di&&(di<40||di>150))||(gl&&(gl<40||gl>500))){msg.style.color='var(--red)';msg.textContent='Periksa lagi angkanya, sepertinya di luar rentang wajar.';return}
-  if(sy&&di&&di>=sy){msg.style.color='var(--red)';msg.textContent='Tekanan bawah harus lebih kecil dari tekanan atas.';return}
-  const n=BP.length-1;if(sy)BP[n][0]=sy;if(di)BP[n][1]=di;if(gl)GLU[n]=gl;
-  act={jenis:$('#f-act').value,ket:$('#f-note').value.trim()||'dicatat hari ini'};
-  const d=new Date();last=String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0');
-  msg.style.color='';msg.textContent='Tersimpan. Grafik hari Selasa sudah diperbarui.';
-  e.target.reset();renderDash();
+  const sy=+$('#f-sys').value||null,di=+$('#f-dia').value||null,gl=+$('#f-glu').value||null,ak=$('#f-act').value||null,nt=$('#f-note').value.trim()||null,out=$('#savedmsg');
+  if(!sy&&!di&&!gl&&!ak&&!nt){msg(out,'Isi minimal satu kolom.',true);return}
+  if((sy&&(sy<60||sy>250))||(di&&(di<40||di>150))||(gl&&(gl<40||gl>500))){msg(out,'Periksa lagi angkanya, sepertinya di luar rentang wajar.',true);return}
+  if(sy&&di&&di>=sy){msg(out,'Tekanan bawah harus lebih kecil dari tekanan atas.',true);return}
+  if(!!sy!==!!di){msg(out,'Isi tekanan atas dan bawah sekaligus.',true);return}
+  const btn=e.target.querySelector('button[type=submit]');busy(btn,true);
+  const {error}=await sb.from('catatan_kesehatan').insert({lansia_id:S.cur.id,sistolik:sy,diastolik:di,gula_darah:gl,aktivitas:ak,catatan:nt});
+  busy(btn,false);
+  if(error){msg(out,errText(error),true);return}
+  e.target.reset();msg(out,'Tersimpan dan sudah terlihat oleh keluarga.');loadDash();
+});
+$('#undangf').addEventListener('submit',async e=>{
+  e.preventDefault();const em=$('#u-email').value.trim(),out=$('#undangmsg');
+  if(!/^\S+@\S+\.\S+$/.test(em)){msg(out,'Tulis alamat email yang benar.',true);return}
+  const {data,error}=await sb.rpc('undang_keluarga',{p_lansia:S.cur.id,p_email:em,p_hubungan:$('#u-hub').value.trim()});
+  if(error){msg(out,errText(error),true);return}
+  if(data==='belum_terdaftar'){msg(out,'Email itu belum punya akun Seniora. Minta ia daftar dulu, lalu undang lagi.',true);return}
+  e.target.reset();msg(out,'Berhasil. Ia sekarang bisa membuka dashboard ini.');loadDash();
 });
 function line(el,series,opt){
   const W=el.clientWidth,H=el.clientHeight;if(!W)return;
-  const L=40,R=W<480?54:70,T=22,B=34,all=series.flatMap(s=>s.v),lo=opt.lo,hi=opt.hi;
-  const x=i=>L+(W-L-R)*(i/(DAYS.length-1)),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const labels=S.chart.labels,n=labels.length;
+  if(!series.some(s=>s.v.some(v=>v!=null))){el.innerHTML='<p class="empty" style="padding-top:90px;text-align:center">Belum ada catatan dalam 7 hari terakhir.</p>';return}
+  const L=40,R=W<480?54:70,T=22,B=34,lo=opt.lo,hi=opt.hi;
+  const x=i=>L+(W-L-R)*(i/(n-1)),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
   let g='';
   opt.ticks.forEach(t=>g+=`<line x1="${L}" x2="${W-R+10}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-8}" y="${y(t)+5}" text-anchor="end" font-size="13" fill="var(--muted)">${t}</text>`);
   g+=`<line x1="${L}" x2="${W-R+10}" y1="${H-B+4}" y2="${H-B+4}" stroke="var(--head)" stroke-width="2"/>`;
-  DAYS.forEach((d,i)=>g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--muted)" font-weight="${i===DAYS.length-1?800:500}">${d}</text>`);
+  labels.forEach((d,i)=>g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--muted)" font-weight="${i===n-1?800:500}">${d}</text>`);
   series.forEach(s=>{
-    g+=`<polyline points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--head)" stroke-width="3" stroke-linejoin="round" ${s.dash?'stroke-dasharray="7 6"':''}/>`;
-    s.v.forEach((v,i)=>g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${s.dash?5:5.5}" fill="${s.dash?'var(--card)':'var(--head)'}" stroke="var(--head)" stroke-width="2.5"><title>${DAYS[i]}: ${v}</title></circle>`);
-    if(s.name)g+=`<text x="${x(DAYS.length-1)+12}" y="${y(s.v[s.v.length-1])+5}" font-size="14" font-weight="800" fill="var(--head)">${s.name}</text>`;
-    (s.mark||[]).forEach(i=>g+=`<text x="${x(i)}" y="${y(s.v[i])-12}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--head)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${s.v[i]}</text>`);
+    const pts=s.v.map((v,i)=>v==null?null:[x(i),y(v),v,i]).filter(Boolean);if(!pts.length)return;
+    g+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="var(--head)" stroke-width="3" stroke-linejoin="round" ${s.dash?'stroke-dasharray="7 6"':''}/>`;
+    pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${s.dash?'var(--card)':'var(--head)'}" stroke="var(--head)" stroke-width="2.5"><title>${labels[p[3]]}: ${p[2]}</title></circle>`);
+    const lp=pts[pts.length-1];
+    if(s.name)g+=`<text x="${x(n-1)+12}" y="${lp[1]+5}" font-size="14" font-weight="800" fill="var(--head)">${s.name}</text>`;
+    if(s.mark){const mx=pts.reduce((a,b)=>b[2]>a[2]?b:a);[...new Set([mx,lp])].forEach(p=>g+=`<text x="${p[0]}" y="${p[1]-12}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--head)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${p[2]}</text>`)}
   });
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
 }
 function drawCharts(){
-  const bp=$('#bpfig'),gf=$('#glufig');
-  const mx=GLU.indexOf(Math.max(...GLU));
-  const sys=BP.map(b=>b[0]),dia=BP.map(b=>b[1]);
-  const lo=Math.min(70,Math.floor(Math.min(...dia)/10)*10-5),hi=Math.max(145,Math.ceil(Math.max(...sys)/10)*10+5);
-  line(bp,[{v:sys,name:'Atas'},{v:dia,name:'Bawah',dash:true}],{lo,hi,ticks:[80,100,120,140].filter(t=>t>lo&&t<hi)});
-  const glo=Math.min(90,Math.floor(Math.min(...GLU)/10)*10-5),ghi=Math.max(125,Math.ceil(Math.max(...GLU)/10)*10+5);
-  const gt=[];for(let t=Math.ceil(glo/10)*10;t<ghi;t+=10)gt.push(t);
-  line(gf,[{v:GLU,mark:[...new Set([mx,GLU.length-1])]}],{lo:glo,hi:ghi,ticks:gt.length>5?gt.filter((t,i)=>i%2==0):gt});
+  if(!S.chart)return;
+  const {sys,dia,glu}=S.chart,v=a=>a.filter(x=>x!=null);
+  const lo=Math.min(70,Math.floor(Math.min(...v(dia),999)/10)*10-5),hi=Math.max(145,Math.ceil(Math.max(...v(sys),0)/10)*10+5);
+  const bt=[];for(let t=Math.ceil(lo/20)*20;t<hi;t+=20)bt.push(t);
+  line($('#bpfig'),[{v:sys,name:'Atas'},{v:dia,name:'Bawah',dash:true}],{lo,hi,ticks:bt});
+  const glo=Math.min(90,Math.floor(Math.min(...v(glu),999)/10)*10-5),ghi=Math.max(125,Math.ceil(Math.max(...v(glu),0)/10)*10+5);
+  const step=ghi-glo>120?50:ghi-glo>60?20:10,gt=[];for(let t=Math.ceil(glo/step)*step;t<ghi;t+=step)gt.push(t);
+  line($('#glufig'),[{v:glu,mark:true}],{lo:glo,hi:ghi,ticks:gt});
 }
 const chartRO=new ResizeObserver(()=>drawCharts());chartRO.observe($('#bpfig'));
 
-// ---- sos ----
-function renderSOS(){
-  $('#contacts').innerHTML=KONTAK.map(k=>`<div class="ct"><span class="ava">${k.em?'<svg class="ico"><use href="#i-shield-plus"/></svg>':esc(ini(k.nama))}</span><div><b>${esc(k.nama)}</b><span>${esc(k.ket)}${k.em?'':', '+esc(k.tel)}</span></div><a class="btn ghost" href="tel:${esc(k.tel.replace(/\D/g,''))}" aria-label="Telepon ${esc(k.nama)} di ${esc(k.tel)}"><svg class="ico" style="width:18px"><use href="#i-phone"/></svg>Telepon</a></div>`).join('');
-  const h=HIST.slice(0,3).map(x=>`<li><svg class="ico"><use href="#${x.ok?'i-shield':'i-x'}"/></svg><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></li>`).join('');
-  $('#hist1').innerHTML=h;$('#hist2').innerHTML=h;
-}
-let timer=null,left=0;
+// ---------- sos ----------
 const sosBtn=$('#sosbtn'),sosState=$('#sosstate'),sosTitle=$('#sostitle');
-const nowStr=()=>{const d=new Date();return `1 Desember 2026, ${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')}`};
-function resetSOS(){sosBtn.textContent='SOS';sosBtn.classList.remove('run');sosTitle.textContent='Tekan sekali untuk meminta bantuan';sosState.innerHTML='<span class="chip"><svg class="ico"><use href="#i-pin"/></svg>Lokasi aktif: Jl. Melati No. 12</span>'}
-function cancelSOS(){clearInterval(timer);timer=null;HIST.unshift({ok:false,today:true,t:nowStr(),d:'Dibatalkan dalam hitung mundur. Tidak ada peringatan terkirim.'});renderSOS();renderDash();resetSOS();sosState.insertAdjacentHTML('beforeend','<span class="saved">Dibatalkan. Tidak ada peringatan yang dikirim.</span>')}
+async function loadSOS(){
+  if(!S.cur){sosBtn.disabled=true;sosState.innerHTML='<span class="note">Tambahkan profil orang tua di <a href="#dashboard">Dashboard Keluarga</a> dulu.</span>';$('#contacts').innerHTML='';$('#hist2').innerHTML='';$('#addbtn').hidden=true;return}
+  sosBtn.disabled=false;$('#addbtn').hidden=!$('#addf').hidden;
+  $('#kontaksub').textContent=`Menerima peringatan SOS dan lokasi ${S.cur.nama}.`;
+  if(!timer)resetSOS();
+  const [k,h]=await Promise.all([sb.from('kontak_darurat').select('*').eq('lansia_id',S.cur.id).order('created_at'),sb.from('riwayat_sos').select('*').eq('lansia_id',S.cur.id).order('dibuat_pada',{ascending:false}).limit(5)]);
+  S.kontak=k.data||[];S.sos=h.data||[];renderSOS();
+}
+function renderSOS(){
+  const row=(k,em)=>`<div class="ct"><span class="ava">${em?'<svg class="ico"><use href="#i-shield-plus"/></svg>':esc(ini(k.nama))}</span><div><b>${esc(k.nama)}</b><span>${esc(k.hubungan)}${em?'':', '+esc(k.telepon)}</span></div><a class="btn ghost" href="tel:${esc(k.telepon.replace(/[^\d+]/g,''))}" aria-label="Telepon ${esc(k.nama)} di ${esc(k.telepon)}"><svg class="ico" style="width:18px"><use href="#i-phone"/></svg>Telepon</a>${em?'<span style="width:36px"></span>':`<button class="x" data-k="${esc(k.id)}" aria-label="Hapus ${esc(k.nama)}">×</button>`}</div>`;
+  $('#contacts').innerHTML=(S.kontak.length?'':'<p class="empty">Belum ada kontak darurat. Tambahkan minimal satu anggota keluarga.</p>')+S.kontak.map(k=>row(k)).join('')+row({nama:'Layanan darurat',hubungan:'Nomor 112',telepon:'112'},true);
+  $('#hist2').innerHTML=histHTML(S.sos);
+}
+$('#contacts').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Hapus?';b.style.width='auto';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='×';b.style.width=''}},4000);return}
+  const {error}=await sb.from('kontak_darurat').delete().eq('id',b.dataset.k);
+  if(error){msg($('#addmsg'),errText(error),true);return}
+  loadSOS();
+});
+let timer=null,left=0;
+function resetSOS(){sosBtn.textContent='SOS';sosBtn.classList.remove('run');sosTitle.textContent='Tekan sekali untuk meminta bantuan';sosState.innerHTML=`<span class="chip"><svg class="ico"><use href="#i-pin"/></svg>Lokasi: ${esc(S.cur?.alamat||'-')}</span>`}
+async function logSOS(status,ket){
+  const {error}=await sb.from('riwayat_sos').insert({lansia_id:S.cur.id,status,keterangan:ket});
+  await loadSOS();return error;
+}
+async function cancelSOS(){clearInterval(timer);timer=null;resetSOS();sosState.insertAdjacentHTML('beforeend','<span class="saved">Dibatalkan. Tidak ada peringatan yang dikirim.</span>');await logSOS('dibatalkan','Dibatalkan dalam hitung mundur. Tidak ada peringatan terkirim.')}
 sosBtn.onclick=()=>{
+  if(!S.cur)return;
   if(timer){cancelSOS();return}
   left=5;sosBtn.classList.add('run');sosBtn.textContent=left;sosTitle.textContent='Mengirim peringatan dalam…';
   sosState.innerHTML='<button class="btn ghost" id="sosx" style="border-color:var(--red);color:var(--red)">Batalkan</button><span class="note">Atau tekan tombol merah sekali lagi.</span>';
   $('#sosx').onclick=cancelSOS;
-  timer=setInterval(()=>{
+  timer=setInterval(async()=>{
     left--;
     if(left>0){sosBtn.textContent=left;return}
     clearInterval(timer);timer=null;sosBtn.classList.remove('run');sosBtn.textContent='SOS';
-    const n=KONTAK.filter(k=>!k.em).length;
-    HIST.unshift({ok:true,today:true,t:nowStr(),d:`Simulasi: peringatan dan lokasi ditujukan ke ${n} kontak.`});
-    renderSOS();renderDash();
-    sosTitle.textContent='Simulasi selesai';
-    sosState.innerHTML=`<span class="chip" style="background:var(--redsoft)"><svg class="ico"><use href="#i-warn"/></svg>Mode demo: tidak ada pesan yang benar-benar terkirim</span><span class="note">Butuh bantuan sungguhan? Telepon 112.</span><button class="btn ghost" id="sosr">Selesai</button>`;
-    $('#sosr').onclick=resetSOS;
+    sosTitle.textContent='Peringatan tercatat';
+    const n=S.kontak.length,err=await logSOS('terkirim',`Peringatan dicatat untuk ${n} kontak darurat. Pengiriman pesan otomatis belum aktif.`);
+    sosTitle.textContent=err?'Gagal mencatat peringatan':'Peringatan tercatat';
+    sosState.innerHTML=err?`<span class="msg err">${esc(errText(err))}</span><span class="note">Telepon 112 atau kontak di samping secara langsung.</span>`:`<span class="chip" style="background:var(--redsoft)"><svg class="ico"><use href="#i-warn"/></svg>Keluarga melihatnya di dashboard</span><span class="note">Pesan otomatis ke kontak belum aktif. Telepon kontak di samping atau 112 sekarang juga.</span><button class="btn ghost" id="sosr">Selesai</button>`;
+    const r=$('#sosr');if(r)r.onclick=resetSOS;
   },1000);
 };
 $('#addbtn').onclick=()=>{$('#addf').hidden=false;$('#addbtn').hidden=true;$('#c-name').focus()};
-$('#addcancel').onclick=()=>{$('#addf').hidden=true;$('#addbtn').hidden=false};
-$('#addf').addEventListener('submit',e=>{
-  e.preventDefault();const nm=$('#c-name').value.trim(),tl=$('#c-tel').value.trim();
-  if(!nm||!tl){(nm?$('#c-tel'):$('#c-name')).focus();return}
-  KONTAK.splice(KONTAK.length-1,0,{nama:nm,ket:$('#c-rel').value.trim()||'Kontak darurat',tel:tl});
-  e.target.reset();$('#addf').hidden=true;$('#addbtn').hidden=false;renderSOS();
+$('#addcancel').onclick=()=>{$('#addf').hidden=true;$('#addbtn').hidden=false;msg($('#addmsg'),'')};
+$('#addf').addEventListener('submit',async e=>{
+  e.preventDefault();const nm=$('#c-name').value.trim(),tl=$('#c-tel').value.trim(),out=$('#addmsg');
+  if(!nm||!tl){msg(out,'Nama dan nomor telepon wajib diisi.',true);(nm?$('#c-tel'):$('#c-name')).focus();return}
+  const {error}=await sb.from('kontak_darurat').insert({lansia_id:S.cur.id,nama:nm,hubungan:$('#c-rel').value.trim()||'Kontak darurat',telepon:tl});
+  if(error){msg(out,errText(error),true);return}
+  e.target.reset();msg(out,'');$('#addf').hidden=true;$('#addbtn').hidden=false;loadSOS();
 });
-
-renderPesan();renderDash();renderSOS();route();
 }
 </script>
 </body>
