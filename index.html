@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:title" content="Seniora">
 <meta property="og:description" content="Pendamping lansia terverifikasi, pemantauan kesehatan harian, dan tombol SOS untuk keluarga.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%234A5533%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 10.5 12 4l9 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z%27/%3E%3Cpath d=%27M12 17.2s-3.4-2-3.4-4.2a1.8 1.8 0 0 1 3.4-.9 1.8 1.8 0 0 1 3.4.9c0 2.2-3.4 4.2-3.4 4.2z%27/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/logo-ikon.png">
+<link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%234A5533%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 10.5 12 4l9 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z%27/%3E%3Cpath d=%27M12 17.2s-3.4-2-3.4-4.2a1.8 1.8 0 0 1 3.4-.9 1.8 1.8 0 0 1 3.4.9c0 2.2-3.4 4.2-3.4 4.2z%27/%3E%3C/svg%3E">
 <title>Seniora</title>
 <meta name="description" content="Seniora menghubungkan keluarga dengan pendamping lansia terverifikasi, pemantauan kesehatan harian, dan tombol SOS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +42,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 header.sc{border-bottom-color:var(--line)}
 .nav{display:flex;align-items:center;gap:16px;padding-block:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--head);font-weight:800;font-size:26px;letter-spacing:-.01em}
-.brand svg{width:34px;height:34px}
+.brand img{height:40px;width:auto;display:block}
+.brand img+img{height:30px}
+.foot .brand img{height:36px}.foot .brand img+img{height:26px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img{filter:brightness(2.3) saturate(.7)}}
+:root[data-theme=dark] .brand img{filter:brightness(2.3) saturate(.7)}
+.hero .fig img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:24px;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.about .fig img,.steps-grid .fig img{width:100%;height:100%;object-fit:cover;display:block}
 .links{margin-left:auto;display:flex;gap:6px;align-items:center}
 .links a{text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;color:var(--ink);white-space:nowrap}
 .links a:hover{background:var(--tint)}
@@ -77,7 +84,6 @@ header.sc{border-bottom-color:var(--line)}
 /* landing */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(20px,3vw,40px)}
 .hero .fig{aspect-ratio:1/0.92;position:relative}
-.hero .fig svg{width:100%;height:100%;display:block}
 .hero h1{font-size:clamp(36px,5.4vw,64px)}
 .hero .sub{font-size:clamp(18px,1.8vw,21px);margin-top:16px;font-weight:600}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -260,7 +266,7 @@ svg text{font-family:Nunito,sans-serif}
 
 <header id="hdr">
   <nav class="nav wrap" aria-label="Navigasi utama">
-    <a class="brand" href="#beranda" aria-label="Seniora, beranda"><svg class="ico" style="stroke-width:2.2"><use href="#i-house"/></svg>Seniora</a>
+    <a class="brand" href="#beranda" aria-label="Seniora, beranda"><img src="assets/logo-ikon.png" alt="" width="43" height="40"><img src="assets/logo-teks.png" alt="Seniora" width="127" height="30"></a>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="links"><svg class="ico"><use href="#i-menu"/></svg></button>
     <div class="links" id="links">
       <a href="#beranda" data-r="beranda">Beranda</a>
@@ -275,27 +281,7 @@ svg text{font-family:Nunito,sans-serif}
 <!-- ============ BERANDA ============ -->
 <section class="view" id="v-beranda">
   <div class="wrap hero">
-    <div class="fig" aria-hidden="true">
-      <svg viewBox="0 0 520 480" preserveAspectRatio="xMidYMid meet">
-        <path d="M0 400h330c40 0 60 20 70 80H0z" fill="var(--sage)"/>
-        <g fill="var(--sage)" opacity=".55"><path d="M70 80c-30-40-90-10-60 40l60 55 60-55c30-50-30-80-60-40z"/><path d="M380 210c-20-26-60-6-40 26l40 36 40-36c20-32-20-52-40-26z"/></g>
-        <g transform="translate(330 40) rotate(12)"><path d="M0 10 50 0l50 10v55c0 35-25 60-50 70-25-10-50-35-50-70z" fill="light-dark(#9DA582,#5c6447)"/><path d="M40 35h20v20h20v20H60v20H40V75H20V55h20z" fill="light-dark(#4A5533,#C3CD98)"/></g>
-        <circle cx="430" cy="30" r="0"/>
-        <!-- caregiver -->
-        <path d="M120 480c0-90 40-150 120-150s120 60 120 150z" fill="light-dark(#FDFBF6,#e9e6dc)"/>
-        <path d="M240 330l-30 40 30 110 30-110z" fill="light-dark(#C9D3E0,#9fb0c2)"/>
-        <path d="M200 340l40 60 40-60" fill="none" stroke="light-dark(#d9d4c6,#bdb8aa)" stroke-width="6"/>
-        <rect x="222" y="280" width="36" height="60" rx="16" fill="#E8B996"/>
-        <ellipse cx="240" cy="220" rx="62" ry="74" fill="#F1C7A5"/>
-        <path d="M176 220c-6-70 40-104 70-104 44 0 76 34 70 100-10-30-30-52-60-58-30 22-60 30-80 62z" fill="#8A5A3B"/>
-        <path d="M180 214c-14 40-10 90 14 110 0-40 0-80-14-110zM300 214c14 40 10 90-14 110 0-40 0-80 14-110z" fill="#8A5A3B"/>
-        <circle cx="218" cy="226" r="5" fill="#3b2d24"/><circle cx="262" cy="226" r="5" fill="#3b2d24"/>
-        <path d="M222 258c10 10 26 10 36 0" fill="none" stroke="#9b4b3a" stroke-width="5" stroke-linecap="round"/>
-        <!-- stethoscope -->
-        <path d="M214 330c-4 50 6 80 40 80s52-20 60-40" fill="none" stroke="#2f3328" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="320" cy="360" r="16" fill="#2f3328"/><circle cx="320" cy="360" r="8" fill="#9aa"/>
-      </svg>
-    </div>
+    <div class="fig"><img src="assets/foto-hero.jpg" alt="Perawat tersenyum sambil memegang stetoskop" width="763" height="748"></div>
     <div>
       <h1>Kesehatan Orang Tua, Prioritas Kami</h1>
       <p class="sub">Menemani setiap langkah, dari rumah sampai kabar ke keluarga.</p>
@@ -317,26 +303,7 @@ svg text{font-family:Nunito,sans-serif}
       <p style="margin-top:18px;max-width:56ch">Seniora membantu keluarga memberikan pendampingan dan perawatan terbaik bagi orang tua. Temukan pendamping terpercaya, pantau kesehatan harian, dan berikan perhatian tanpa batas jarak.</p>
       <div class="row"><a class="btn" href="#pesan">Cari Pendamping</a><a class="btn ghost" href="#layanan">Pelajari Layanan</a></div>
     </div>
-    <div class="fig" aria-hidden="true">
-      <svg viewBox="0 0 400 430" preserveAspectRatio="xMidYMax slice">
-        <rect width="400" height="430" fill="light-dark(#E6E8D8,#2E3325)"/>
-        <rect x="250" y="0" width="150" height="300" fill="light-dark(#F7F3EA,#383D2C)"/>
-        <path d="M0 330h400v100H0z" fill="light-dark(#d9dcc6,#262a1e)"/>
-        <!-- elder -->
-        <circle cx="150" cy="120" r="38" fill="#EBC3A3"/>
-        <path d="M110 112c0-40 80-46 82 4-14-14-40-26-82-4z" fill="#d7d5cf"/>
-        <path d="M100 180c10-26 90-26 100 0l14 160H86z" fill="#E9A98A"/>
-        <path d="M110 340h26l-4 70h-20zM156 340h26l-2 70h-20z" fill="#C88E73"/>
-        <!-- walker -->
-        <g stroke="#7d8070" stroke-width="7" fill="none" stroke-linecap="round"><path d="M70 250h110M80 250l-14 160M170 250l14 160M74 330h104"/></g>
-        <path d="M108 200l-28 50M196 200l-16 50" stroke="#E9A98A" stroke-width="20" stroke-linecap="round"/>
-        <!-- caregiver -->
-        <circle cx="275" cy="110" r="36" fill="#E3B691"/>
-        <path d="M240 104c2-44 74-44 72 6-20-22-50-20-72-6z" fill="#4a3324"/>
-        <path d="M232 170c14-22 74-22 86 0l12 190H222z" fill="#C3C7E6"/>
-        <path d="M236 196l-40 30" stroke="#C3C7E6" stroke-width="22" stroke-linecap="round"/>
-        <path d="M240 360h30v60h-28zM282 360h30v60h-28z" fill="#9EA3C8"/>
-      </svg>
+    <div class="fig"><img src="assets/foto-pendamping.jpg" alt="Pendamping membantu seorang ibu lansia berjalan dengan walker" width="485" height="530" loading="lazy">
       <div class="badge">Pendamping tersedia di sekitar rumah Anda</div>
     </div>
   </div>
@@ -356,16 +323,7 @@ svg text{font-family:Nunito,sans-serif}
     <div class="wrap">
       <h2>Tiga Langkah Menuju Perawatan Terbaik</h2>
       <div class="steps-grid">
-        <div class="fig" aria-hidden="true">
-          <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMax slice">
-            <rect width="320" height="400" fill="#8FA06A"/>
-            <circle cx="60" cy="70" r="70" fill="#A9B985"/><circle cx="270" cy="50" r="80" fill="#9CAD78"/><circle cx="200" cy="140" r="50" fill="#B4C391"/>
-            <circle cx="105" cy="150" r="34" fill="#E3B691"/><path d="M70 142c0-46 70-50 72-4-18-18-44-18-72 4z" fill="#3e2a1f"/>
-            <path d="M58 220c10-26 84-26 94 0l12 180H48z" fill="#8C7B6A"/>
-            <circle cx="220" cy="178" r="32" fill="#EBC3A3"/><path d="M188 170c0-40 66-44 66 0-16-12-40-16-66 0z" fill="#e1ded8"/>
-            <path d="M176 244c10-24 80-24 90 0l10 156H166z" fill="#9CC4DC"/>
-            <path d="M150 270c20 10 40 10 60 0" stroke="#E3B691" stroke-width="18" stroke-linecap="round" fill="none"/>
-          </svg>
+        <div class="fig"><img src="assets/foto-langkah.jpg" alt="Seorang perempuan tertawa bersama ibu lansia sambil berpegangan tangan" width="385" height="522" loading="lazy">
         </div>
         <div>
           <div class="step"><div class="n">1</div><div><h3>Pilih layanan</h3><p>Tentukan jenis pendampingan sesuai kebutuhan orang tua.</p></div></div>
@@ -384,7 +342,7 @@ svg text{font-family:Nunito,sans-serif}
   <footer class="foot">
     <div class="wrap">
       <div class="foot-grid">
-        <div><a class="brand" href="#beranda" style="font-size:22px"><svg class="ico"><use href="#i-house"/></svg>Seniora</a><p class="muted" style="margin-top:10px;font-size:15px;max-width:34ch">Menghubungkan keluarga dengan layanan pendampingan lansia yang lebih mudah, aman, dan terpercaya.</p><p class="muted" style="margin-top:12px;font-size:14px">halo@seniora.example · 0812-0000-0000</p></div>
+        <div><a class="brand" href="#beranda" aria-label="Seniora"><img src="assets/logo-ikon.png" alt="" width="39" height="36"><img src="assets/logo-teks.png" alt="Seniora" width="110" height="26"></a><p class="muted" style="margin-top:10px;font-size:15px;max-width:34ch">Menghubungkan keluarga dengan layanan pendampingan lansia yang lebih mudah, aman, dan terpercaya.</p><p class="muted" style="margin-top:12px;font-size:14px">halo@seniora.example · 0812-0000-0000</p></div>
         <div><h4>Perusahaan</h4><ul><li><a href="#layanan">Tentang kami</a></li><li><a href="#layanan">Layanan</a></li><li><a href="#beranda">Kontak</a></li></ul></div>
         <div><h4>Produk</h4><ul><li><a href="#layanan">Fitur</a></li><li><a href="#beranda">Bantuan</a></li></ul></div>
         <div><h4>Layanan</h4><ul><li><a href="#dashboard">Dashboard keluarga</a></li><li><a href="#pesan">Pesan pendamping</a></li><li><a href="#sos">SOS</a></li></ul></div>
