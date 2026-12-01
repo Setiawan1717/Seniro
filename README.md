@@ -6,6 +6,12 @@ Web app pendampingan lansia: pesan pendamping, konfirmasi pesanan, dashboard kel
 - `assets/` – logo dan foto
 - `supabase/migrations/` – skema database, aturan akses (RLS), dan data awal
 
+## Online di Vercel
+1. Buka https://vercel.com/new, masuk dengan GitHub, lalu pilih repo **Seniro** → **Import**.
+2. *Project Name*: `seniora`. *Framework Preset*: **Other**. Biarkan Build Command dan Output Directory kosong.
+3. Klik **Deploy**. Alamatnya `https://seniora.vercel.app` (kalau nama itu sudah dipakai orang lain, Vercel memberi nama lain; bisa diganti di Settings → Domains).
+4. Setiap push ke `main` otomatis memperbarui website.
+
 ## Halaman
 | Alamat | Isi | Perlu login |
 |---|---|---|
@@ -23,7 +29,7 @@ Web app pendampingan lansia: pesan pendamping, konfirmasi pesanan, dashboard kel
 - Harga, nomor pesanan, dan status awal dihitung di server, tidak bisa diubah dari browser.
 
 ## Pengaturan di dashboard Supabase (wajib sebelum dipakai)
-1. **Authentication → URL Configuration**: isi *Site URL* dengan alamat website (misalnya `https://setiawan1717.github.io/Seniro/`) dan tambahkan alamat yang sama di *Redirect URLs*. Tanpa ini, link konfirmasi email dan reset password mengarah ke `localhost`.
+1. **Authentication → URL Configuration**: isi *Site URL* dengan alamat website (misalnya `https://seniora.vercel.app`) dan tambahkan alamat yang sama di *Redirect URLs*. Tanpa ini, link konfirmasi email dan reset password mengarah ke `localhost`.
 2. **Email**: layanan email bawaan Supabase hanya mengirim ke anggota tim project dan dibatasi beberapa email per jam. Untuk pengguna umum, pasang SMTP sendiri di **Authentication → Emails → SMTP Settings** (misalnya Resend, Brevo, atau Gmail SMTP). Untuk uji coba, bisa matikan **Confirm email** di **Authentication → Sign In / Providers → Email**.
 3. **Jadikan akun Anda admin** (SQL Editor):
    ```sql
