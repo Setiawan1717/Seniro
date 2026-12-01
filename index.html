@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Seniora">
+<meta property="og:description" content="Pendamping lansia terverifikasi, pemantauan kesehatan harian, dan tombol SOS untuk keluarga.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%234A5533%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 10.5 12 4l9 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z%27/%3E%3Cpath d=%27M12 17.2s-3.4-2-3.4-4.2a1.8 1.8 0 0 1 3.4-.9 1.8 1.8 0 0 1 3.4.9c0 2.2-3.4 4.2-3.4 4.2z%27/%3E%3C/svg%3E">
+<title>Seniora</title>
+<meta name="description" content="Seniora menghubungkan keluarga dengan pendamping lansia terverifikasi, pemantauan kesehatan harian, dan tombol SOS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, hangat dan tenang (layanan pendamping lansia)
+   IDEA aplikasi keluarga yang terasa seperti rumah: krem, hijau zaitun, gelombang sage
+   PICTURE ilustrasi pendamping & lansia di beranda; kalender, grafik, tombol SOS di halaman fitur
+   COLOUR krem #F7F3EA, zaitun #4A5533, sage #B7BB9C, merah SOS #B44032
+   TYPE Nunito untuk judul dan isi
+   LAYOUT mengikuti screenshot user; di HP semua kolom bertumpuk */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F3EA,#191b14);--card:light-dark(#FDFBF6,#22251c);--ink:light-dark(#2A2D22,#ECE8DC);
+--head:light-dark(#4A5533,#C3CD98);--pri:light-dark(#4A5533,#AEBB7E);--onpri:light-dark(#fff,#191b14);
+--sage:light-dark(#B7BB9C,#4B5139);--tint:light-dark(#E6E8D8,#2E3325);--tint2:light-dark(#DCDCC6,#383D2C);
+--line:light-dark(#E4DFD2,#383B30);--muted:light-dark(#5D6150,#B3B2A3);--red:light-dark(#B44032,#D35A4B);
+--redsoft:light-dark(#F1D3CE,#4A2622);--dark:light-dark(#4A5533,#2C3320);--ondark:#F7F3EA}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--head);line-height:1.12;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid transparent}
+header.sc{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--head);font-weight:800;font-size:26px;letter-spacing:-.01em}
+.brand svg{width:34px;height:34px}
+.links{margin-left:auto;display:flex;gap:6px;align-items:center}
+.links a{text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;color:var(--ink);white-space:nowrap}
+.links a:hover{background:var(--tint)}
+.links a.on{background:var(--tint2);font-weight:800}
+.links a.sos{background:var(--red);color:#fff;font-weight:800;margin-left:6px}
+.links a.sos.on{box-shadow:0 0 0 4px var(--redsoft)}
+.burger{display:none;margin-left:auto;background:var(--tint);border:0;border-radius:12px;width:46px;height:46px;cursor:pointer}
+@media(max-width:820px){.burger{display:grid;place-items:center}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;align-items:stretch;padding:8px max(4vw,16px) 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a.sos{margin:6px 0 0;text-align:center}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 26px;font-weight:800;text-decoration:none;cursor:pointer;border:2px solid var(--pri);background:var(--pri);color:var(--onpri);transition:transform .15s ease,background .2s;min-height:46px}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--head)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed;background:var(--tint);color:var(--muted);border-color:var(--sage)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.4vw,30px)}
+.card.strong{border:2px solid var(--pri)}
+.lbl{font-size:14px;color:var(--muted)}
+.val{font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--tint);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:800}
+.chip svg{width:16px;height:16px}
+.ava{width:56px;height:56px;flex:none;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--head)}
+.muted{color:var(--muted)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:13px;color:var(--muted)}
+.page{padding-block:clamp(28px,5vw,64px)}
+.page>.wrap>p.lead{max-width:62ch;margin-top:12px;font-size:17px}
+[hidden]{display:none!important}
+/* wave footer */
+.wave{margin-top:clamp(40px,6vw,80px);color:var(--sage)}
+.wave svg{display:block;width:100%;height:60px}
+.wavefoot{background:var(--sage);text-align:center;font-weight:800;padding:12px 16px 40px;color:light-dark(#2A2D22,#ECE8DC)}
+/* landing */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(20px,3vw,40px)}
+.hero .fig{aspect-ratio:1/0.92;position:relative}
+.hero .fig svg{width:100%;height:100%;display:block}
+.hero h1{font-size:clamp(36px,5.4vw,64px)}
+.hero .sub{font-size:clamp(18px,1.8vw,21px);margin-top:16px;font-weight:600}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust{display:flex;align-items:center;gap:12px;margin-top:22px;font-weight:700}
+.trust .dots{display:flex}.trust .dots span{width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--head)}
+.trust .dots span:first-child{margin-left:0}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(48px,7vw,96px)}
+.about h2{font-size:clamp(30px,3.8vw,44px)}
+.about h2 span{color:light-dark(#7A8457,#AEBB7E)}
+.about .fig{border-radius:48px 48px 24px 24px;overflow:hidden;position:relative;aspect-ratio:4/4.3;background:var(--tint)}
+.about .fig svg{width:100%;height:100%;display:block}
+.about .badge{position:absolute;left:16px;right:16px;bottom:16px;background:var(--card);border-radius:14px;padding:10px 16px;font-weight:700;text-align:center;font-size:15px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:14px}
+.feat-band{background:var(--bg)}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;max-width:900px;margin:44px auto 0}
+.feat{display:flex;gap:16px}
+.feat .fi{width:52px;height:52px;flex:none;border-radius:16px;background:var(--tint);display:grid;place-items:center;color:var(--head)}
+.feat .fi svg{width:26px;height:26px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat p{color:var(--muted);font-size:15px}
+.steps-band{background:var(--dark);color:var(--ondark);padding-block:clamp(48px,7vw,96px)}
+.steps-band h2{color:var(--ondark);text-align:center;font-size:clamp(28px,3.4vw,40px)}
+.steps-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:48px}
+.steps-grid .fig{border-radius:20px;overflow:hidden;aspect-ratio:4/5;max-width:380px;justify-self:end;width:100%;box-shadow:18px 18px 0 rgba(0,0,0,.12)}
+.steps-grid .fig svg{width:100%;height:100%;display:block}
+.step{display:flex;gap:20px;padding-block:18px}
+.step .n{width:40px;height:40px;flex:none;border-radius:50%;background:#F7F3EA;color:#4A5533;display:grid;place-items:center;font-weight:900}
+.step h3{color:var(--ondark);font-size:20px}
+.step p{opacity:.85;margin-top:4px}
+.cta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-block:clamp(40px,6vw,72px)}
+.cta h2{font-size:clamp(26px,3vw,36px)}
+.cta p{color:var(--muted);margin-top:8px;max-width:52ch}
+.foot{border-top:1px solid var(--line);padding-block:48px 36px;background:var(--card)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:28px}
+.foot h4{margin:0 0 12px;font-size:15px;color:var(--head)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.foot a{text-decoration:none;color:var(--muted)}.foot a:hover{color:var(--ink)}
+.foot small{display:block;margin-top:28px;color:var(--muted);font-size:13px}
+/* pesan */
+.stephead{display:flex;align-items:center;gap:14px;margin:48px 0 22px}
+.stephead .n{width:42px;height:42px;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-weight:900;font-size:18px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svcc{text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,background .2s}
+.svcc:hover{border-color:var(--sage)}
+.svcc.sel{background:var(--tint);border:2px solid var(--pri)}
+.svcc[disabled]{cursor:not-allowed;opacity:.6}
+.svcc .fi{width:46px;height:46px;border-radius:50%;background:var(--tint2);display:grid;place-items:center;color:var(--head)}
+.svcc p{font-size:15px;color:var(--muted)}
+.svcc .ft{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;font-weight:800;font-size:15px;padding-top:8px}
+.when{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.cal-h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--head);margin-bottom:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal .dw{text-align:center;font-size:13px;font-weight:800;color:var(--muted)}
+.cal button{height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.cal button:hover:not([disabled]){border-color:var(--pri)}
+.cal button.sel{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.cal button[disabled]{opacity:.35;cursor:not-allowed}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 26px}
+.opt{min-width:86px;height:46px;padding:0 18px;border-radius:12px;border:2px solid var(--sage);background:var(--card);font-weight:700;cursor:pointer}
+.opt.sel{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1fr);gap:20px;align-items:start}
+.pgrid{grid-column:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cg{display:flex;flex-direction:column;gap:12px}
+.cg .top{display:flex;align-items:center;gap:14px}
+.cg .top h3{font-size:20px}
+.cg.sel{border:2px solid var(--pri)}
+.chip.wait{background:transparent;border:1.5px solid var(--sage)}
+.sum{position:sticky;top:96px}
+.sum dl{margin:14px 0 0;display:grid;gap:12px}
+.sum dd{margin:0;font-weight:800}
+.sum dt{font-size:14px;color:var(--muted)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.tot b{font-size:26px;color:var(--head);white-space:nowrap}
+/* konfirmasi */
+.okhead{text-align:center;max-width:760px;margin:0 auto}
+.okic{width:120px;height:120px;border-radius:50%;background:var(--tint);display:grid;place-items:center;margin:0 auto 20px;color:var(--head)}
+.okic svg{width:58px;height:58px;stroke-width:3}
+.pill{display:inline-block;background:var(--pri);color:var(--onpri);font-weight:800;border-radius:999px;padding:8px 22px;margin-bottom:16px}
+.okhead p{font-size:18px;margin-top:14px}
+.okhead .meta{font-size:15px;color:var(--muted);margin-top:16px}
+.okgrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;margin-top:48px;align-items:start}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:20px}
+.kv .val{font-size:17px;margin-top:4px}
+.who{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);margin-top:24px;padding-top:24px;flex-wrap:wrap}
+.who .ava{width:70px;height:70px;font-size:24px}
+.who h3{font-size:22px}
+.who .chip{margin-left:auto}
+.bill .ln{display:flex;justify-content:space-between;gap:14px;margin-top:14px}
+.bill .ln b{white-space:nowrap}
+.bill .ln span{flex:1 1 0}
+.bill .tot b{font-size:clamp(26px,2.8vw,34px)}
+.tl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:22px}
+.tl li{display:flex;gap:16px;align-items:flex-start}
+.tl .d{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--pri);display:grid;place-items:center;color:var(--head)}
+.tl .d.done{background:var(--pri);color:var(--onpri)}
+.tl b{display:block}
+.tl span{font-size:15px;color:var(--muted)}
+/* dashboard */
+.alert{display:flex;gap:12px;align-items:center;background:var(--tint);border-radius:14px;padding:16px 22px;font-weight:700;margin-top:28px}
+.alert.warn{background:var(--redsoft)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}
+.stat .big{font-size:clamp(28px,3vw,36px);font-weight:900;color:var(--head);line-height:1.15;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.stat .lbl,.stat .note{font-size:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.dcol{display:grid;gap:22px}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:15px;justify-content:flex-end}
+.form .full{grid-column:1/-1}
+.form input,.form select{height:50px;border:2px solid var(--sage);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px;font-weight:500;width:100%}
+.form input:focus,.form select:focus{border-color:var(--pri);outline:none}
+.saved{font-weight:700;color:var(--head)}
+.chart{position:relative;height:240px;margin-top:8px}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Nunito,sans-serif}
+.chart-h{margin-top:22px;font-weight:800}
+.med{display:grid;gap:12px;margin-top:16px}
+.mi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--tint);border:2px solid transparent}
+.mi.next{background:var(--card);border-color:var(--pri)}
+.mi b{display:block;font-size:15px}
+.mi span{font-size:13px;color:var(--muted)}
+.mi button{border:0;background:transparent;font-weight:800;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap;padding:8px 4px;border-radius:8px}
+.mi button:hover{background:var(--tint2)}
+.hist{list-style:none;padding:0;margin:16px 0 20px;display:grid}
+.hist li{display:flex;gap:12px;padding-block:14px;border-bottom:1px solid var(--line)}
+.hist li:last-child{border-bottom:0}
+.hist b{display:block;font-size:15px}
+.hist span{font-size:14px;color:var(--muted)}
+.hist .ico{flex:none;margin-top:2px}
+/* sos */
+.sosgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;margin-top:40px;align-items:start}
+.sosmain{text-align:center;padding:clamp(28px,5vw,60px) clamp(20px,6vw,90px)}
+.sosbtn{width:min(300px,70vw);aspect-ratio:1;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:clamp(56px,8vw,84px);font-weight:900;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 0 16px var(--redsoft);margin:16px auto 34px;display:grid;place-items:center;transition:transform .15s ease}
+.sosbtn:hover{transform:scale(1.02)}.sosbtn:active{transform:scale(.97)}
+.sosbtn.run{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 28px var(--redsoft)}}
+.sosmain h2{color:var(--ink);font-size:clamp(22px,2.6vw,32px)}
+.sosstate{margin-top:18px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.how{text-align:left;border-top:1px solid var(--line);margin-top:30px;padding-top:26px}
+.how ol{padding-left:22px;margin:14px 0 0;display:grid;gap:8px;font-size:17px}
+.ct{display:flex;align-items:center;gap:14px;padding-block:16px;border-bottom:1px solid var(--line)}
+.ct:last-of-type{border-bottom:0}
+.ct>div{flex:1 1 0}
+.ct b{display:block;font-size:17px}
+.ct span{font-size:15px;color:var(--muted)}
+.ct .btn{margin-left:auto;padding:8px 18px;min-height:42px;font-size:15px}
+.addf{display:grid;gap:10px;margin-top:14px}
+.addf input{height:46px;border:2px solid var(--sage);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px}
+.hrow{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:1000px){.pick{grid-template-columns:minmax(0,1fr)}.pgrid{grid-column:auto}.sum{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dgrid,.sosgrid,.okgrid{grid-template-columns:minmax(0,1fr)}.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){.hero,.about,.steps-grid,.when{grid-template-columns:minmax(0,1fr)}.hero .fig{max-width:460px;margin:0 auto;width:100%}.steps-grid .fig{justify-self:center;max-width:320px}.svc,.feats{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pgrid,.kv{grid-template-columns:minmax(0,1fr)}.cal{gap:5px}.cal button{height:38px}.who .chip{margin-left:0}.ct{flex-wrap:wrap}.ct>div{flex:1 1 calc(100% - 80px)}.ct .btn{margin-left:70px}.stats{gap:12px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 17.2s-3.4-2-3.4-4.2a1.8 1.8 0 0 1 3.4-.9 1.8 1.8 0 0 1 3.4.9c0 2.2-3.4 4.2-3.4 4.2z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></symbol>
+<symbol id="i-plus-house" viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14h6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+<symbol id="i-shield-plus" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="M12 9v6M9 12h6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m9.5 9.5 5 5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4-2.2 1.4a11 11 0 0 0 5.8 5.8L15 13l4 1.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.4 2 5 5"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs>
+</svg>
+
+<header id="hdr">
+  <nav class="nav wrap" aria-label="Navigasi utama">
+    <a class="brand" href="#beranda" aria-label="Seniora, beranda"><svg class="ico" style="stroke-width:2.2"><use href="#i-house"/></svg>Seniora</a>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="links"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <div class="links" id="links">
+      <a href="#beranda" data-r="beranda">Beranda</a>
+      <a href="#pesan" data-r="pesan">Pesan Pendamping</a>
+      <a href="#dashboard" data-r="dashboard">Dashboard Keluarga</a>
+      <a href="#sos" data-r="sos" class="sos">Tombol SOS</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ============ BERANDA ============ -->
+<section class="view" id="v-beranda">
+  <div class="wrap hero">
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 520 480" preserveAspectRatio="xMidYMid meet">
+        <path d="M0 400h330c40 0 60 20 70 80H0z" fill="var(--sage)"/>
+        <g fill="var(--sage)" opacity=".55"><path d="M70 80c-30-40-90-10-60 40l60 55 60-55c30-50-30-80-60-40z"/><path d="M380 210c-20-26-60-6-40 26l40 36 40-36c20-32-20-52-40-26z"/></g>
+        <g transform="translate(330 40) rotate(12)"><path d="M0 10 50 0l50 10v55c0 35-25 60-50 70-25-10-50-35-50-70z" fill="light-dark(#9DA582,#5c6447)"/><path d="M40 35h20v20h20v20H60v20H40V75H20V55h20z" fill="light-dark(#4A5533,#C3CD98)"/></g>
+        <circle cx="430" cy="30" r="0"/>
+        <!-- caregiver -->
+        <path d="M120 480c0-90 40-150 120-150s120 60 120 150z" fill="light-dark(#FDFBF6,#e9e6dc)"/>
+        <path d="M240 330l-30 40 30 110 30-110z" fill="light-dark(#C9D3E0,#9fb0c2)"/>
+        <path d="M200 340l40 60 40-60" fill="none" stroke="light-dark(#d9d4c6,#bdb8aa)" stroke-width="6"/>
+        <rect x="222" y="280" width="36" height="60" rx="16" fill="#E8B996"/>
+        <ellipse cx="240" cy="220" rx="62" ry="74" fill="#F1C7A5"/>
+        <path d="M176 220c-6-70 40-104 70-104 44 0 76 34 70 100-10-30-30-52-60-58-30 22-60 30-80 62z" fill="#8A5A3B"/>
+        <path d="M180 214c-14 40-10 90 14 110 0-40 0-80-14-110zM300 214c14 40 10 90-14 110 0-40 0-80 14-110z" fill="#8A5A3B"/>
+        <circle cx="218" cy="226" r="5" fill="#3b2d24"/><circle cx="262" cy="226" r="5" fill="#3b2d24"/>
+        <path d="M222 258c10 10 26 10 36 0" fill="none" stroke="#9b4b3a" stroke-width="5" stroke-linecap="round"/>
+        <!-- stethoscope -->
+        <path d="M214 330c-4 50 6 80 40 80s52-20 60-40" fill="none" stroke="#2f3328" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="320" cy="360" r="16" fill="#2f3328"/><circle cx="320" cy="360" r="8" fill="#9aa"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Kesehatan Orang Tua, Prioritas Kami</h1>
+      <p class="sub">Menemani setiap langkah, dari rumah sampai kabar ke keluarga.</p>
+      <div class="row">
+        <a class="btn" href="#pesan">Pesan Pendamping</a>
+        <a class="btn ghost" href="#sos"><svg class="ico"><use href="#i-phone"/></svg>Tombol SOS</a>
+      </div>
+      <div class="trust">
+        <div class="dots"><span style="background:#B7BB9C">AR</span><span style="background:#D8C9A8">DP</span><span style="background:#C9D3BF">NP</span></div>
+        Pendamping mahasiswa kesehatan yang terverifikasi kampus
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap about">
+    <div>
+      <p class="kicker">Seniora web app / hadir untuk keluarga Anda</p>
+      <h2>Karena Setiap Orang Tua Berhak Mendapatkan <span>Perhatian Terbaik</span></h2>
+      <p style="margin-top:18px;max-width:56ch">Seniora membantu keluarga memberikan pendampingan dan perawatan terbaik bagi orang tua. Temukan pendamping terpercaya, pantau kesehatan harian, dan berikan perhatian tanpa batas jarak.</p>
+      <div class="row"><a class="btn" href="#pesan">Cari Pendamping</a><a class="btn ghost" href="#layanan">Pelajari Layanan</a></div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 400 430" preserveAspectRatio="xMidYMax slice">
+        <rect width="400" height="430" fill="light-dark(#E6E8D8,#2E3325)"/>
+        <rect x="250" y="0" width="150" height="300" fill="light-dark(#F7F3EA,#383D2C)"/>
+        <path d="M0 330h400v100H0z" fill="light-dark(#d9dcc6,#262a1e)"/>
+        <!-- elder -->
+        <circle cx="150" cy="120" r="38" fill="#EBC3A3"/>
+        <path d="M110 112c0-40 80-46 82 4-14-14-40-26-82-4z" fill="#d7d5cf"/>
+        <path d="M100 180c10-26 90-26 100 0l14 160H86z" fill="#E9A98A"/>
+        <path d="M110 340h26l-4 70h-20zM156 340h26l-2 70h-20z" fill="#C88E73"/>
+        <!-- walker -->
+        <g stroke="#7d8070" stroke-width="7" fill="none" stroke-linecap="round"><path d="M70 250h110M80 250l-14 160M170 250l14 160M74 330h104"/></g>
+        <path d="M108 200l-28 50M196 200l-16 50" stroke="#E9A98A" stroke-width="20" stroke-linecap="round"/>
+        <!-- caregiver -->
+        <circle cx="275" cy="110" r="36" fill="#E3B691"/>
+        <path d="M240 104c2-44 74-44 72 6-20-22-50-20-72-6z" fill="#4a3324"/>
+        <path d="M232 170c14-22 74-22 86 0l12 190H222z" fill="#C3C7E6"/>
+        <path d="M236 196l-40 30" stroke="#C3C7E6" stroke-width="22" stroke-linecap="round"/>
+        <path d="M240 360h30v60h-28zM282 360h30v60h-28z" fill="#9EA3C8"/>
+      </svg>
+      <div class="badge">Pendamping tersedia di sekitar rumah Anda</div>
+    </div>
+  </div>
+
+  <div class="wave" style="color:var(--dark);margin-top:0" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 0h1440v34c-200-26-420 20-720 8C420 30 200 0 0 24z" fill="currentColor"/></svg></div>
+  <div class="wrap" id="layanan" style="padding-block:clamp(40px,6vw,80px);scroll-margin-top:90px">
+    <h2 style="text-align:center;max-width:620px;margin:0 auto">Perawatan yang Lebih Mudah, dalam Satu Platform</h2>
+    <div class="feats">
+      <div class="feat"><div class="fi"><svg class="ico"><use href="#i-monitor"/></svg></div><div><h3>Pemantauan kesehatan harian</h3><p>Pantau tekanan darah, gula darah, dan aktivitas harian dalam satu dashboard yang mudah dibaca.</p></div></div>
+      <div class="feat"><div class="fi"><svg class="ico"><use href="#i-people"/></svg></div><div><h3>Pendamping &amp; perawat sesuai jadwal</h3><p>Pesan pendamping harian, perawat kunjungan, hingga dokter panggilan sesuai kebutuhan.</p></div></div>
+      <div class="feat"><div class="fi"><svg class="ico"><use href="#i-warn"/></svg></div><div><h3>Tombol darurat (SOS)</h3><p>Bantuan lebih cepat dengan satu sentuhan. Kirimkan peringatan dan lokasi kepada kontak darurat.</p></div></div>
+      <div class="feat"><div class="fi"><svg class="ico"><use href="#i-cal"/></svg></div><div><h3>Dashboard keluarga</h3><p>Ketahui kondisi orang tua, jadwal obat, kontrol berikutnya, hingga riwayat keadaan darurat dalam satu halaman.</p></div></div>
+    </div>
+  </div>
+
+  <section class="steps-band">
+    <div class="wrap">
+      <h2>Tiga Langkah Menuju Perawatan Terbaik</h2>
+      <div class="steps-grid">
+        <div class="fig" aria-hidden="true">
+          <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMax slice">
+            <rect width="320" height="400" fill="#8FA06A"/>
+            <circle cx="60" cy="70" r="70" fill="#A9B985"/><circle cx="270" cy="50" r="80" fill="#9CAD78"/><circle cx="200" cy="140" r="50" fill="#B4C391"/>
+            <circle cx="105" cy="150" r="34" fill="#E3B691"/><path d="M70 142c0-46 70-50 72-4-18-18-44-18-72 4z" fill="#3e2a1f"/>
+            <path d="M58 220c10-26 84-26 94 0l12 180H48z" fill="#8C7B6A"/>
+            <circle cx="220" cy="178" r="32" fill="#EBC3A3"/><path d="M188 170c0-40 66-44 66 0-16-12-40-16-66 0z" fill="#e1ded8"/>
+            <path d="M176 244c10-24 80-24 90 0l10 156H166z" fill="#9CC4DC"/>
+            <path d="M150 270c20 10 40 10 60 0" stroke="#E3B691" stroke-width="18" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="step"><div class="n">1</div><div><h3>Pilih layanan</h3><p>Tentukan jenis pendampingan sesuai kebutuhan orang tua.</p></div></div>
+          <div class="step"><div class="n">2</div><div><h3>Temukan pendamping</h3><p>Pilih mahasiswa kesehatan yang sudah terverifikasi kampusnya.</p></div></div>
+          <div class="step"><div class="n">3</div><div><h3>Nikmati perawatan</h3><p>Dapatkan pendampingan dan pantau perkembangannya dari dashboard keluarga.</p></div></div>
+          <a class="btn" href="#pesan" style="margin-top:18px;background:#F7F3EA;color:#4A5533;border-color:#F7F3EA">Mulai sekarang<svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap cta">
+    <div><h2>Jangan Biarkan Jarak Membatasi Kepedulian</h2><p>Mulai perjalanan perawatan yang lebih mudah dan nyaman bersama Seniora.</p></div>
+    <div class="row" style="margin-top:0"><a class="btn ghost" href="#layanan">Pelajari layanan</a><a class="btn" href="#pesan">Pesan sekarang<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+  </div>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div><a class="brand" href="#beranda" style="font-size:22px"><svg class="ico"><use href="#i-house"/></svg>Seniora</a><p class="muted" style="margin-top:10px;font-size:15px;max-width:34ch">Menghubungkan keluarga dengan layanan pendampingan lansia yang lebih mudah, aman, dan terpercaya.</p><p class="muted" style="margin-top:12px;font-size:14px">halo@seniora.example · 0812-0000-0000</p></div>
+        <div><h4>Perusahaan</h4><ul><li><a href="#layanan">Tentang kami</a></li><li><a href="#layanan">Layanan</a></li><li><a href="#beranda">Kontak</a></li></ul></div>
+        <div><h4>Produk</h4><ul><li><a href="#layanan">Fitur</a></li><li><a href="#beranda">Bantuan</a></li></ul></div>
+        <div><h4>Layanan</h4><ul><li><a href="#dashboard">Dashboard keluarga</a></li><li><a href="#pesan">Pesan pendamping</a></li><li><a href="#sos">SOS</a></li></ul></div>
+        <div><h4>Legal</h4><ul><li><a href="#beranda">Kebijakan privasi</a></li><li><a href="#beranda">Syarat &amp; ketentuan</a></li></ul></div>
+      </div>
+      <small>© 2026 Seniora. Nama, nomor, dan data di situs ini adalah contoh.</small>
+    </div>
+  </footer>
+</section>
+
+<!-- ============ PESAN ============ -->
+<section class="view page" id="v-pesan" hidden>
+  <div class="wrap">
+    <h1>Pesan Pendamping</h1>
+    <p class="lead">Pilih layanan, tentukan jadwal, lalu pilih mahasiswa pendamping yang sudah terverifikasi.</p>
+
+    <div class="stephead"><span class="n">1</span><h2>Pilih layanan</h2></div>
+    <div class="svc" id="svc"></div>
+
+    <div class="stephead"><span class="n">2</span><h2>Pilih tanggal dan durasi</h2></div>
+    <div class="when">
+      <div class="card">
+        <div class="cal-h"><svg class="ico"><use href="#i-cal"/></svg>Desember 2026</div>
+        <div class="cal" id="cal"></div>
+        <p style="margin-top:14px;font-weight:800;font-size:15px" id="calsel"></p>
+      </div>
+      <div class="card">
+        <h3>Jam mulai</h3><div class="opts" id="jam"></div>
+        <h3>Durasi</h3><div class="opts" id="dur"></div>
+        <p class="note">Jam mulai dan durasi menentukan biaya. Anda bisa mengubahnya sebelum konfirmasi.</p>
+      </div>
+    </div>
+
+    <div class="stephead"><span class="n">3</span><h2>Pilih pendamping</h2></div>
+    <div class="pick">
+      <div class="pgrid" id="cgs"></div>
+      <aside class="card strong sum" aria-live="polite">
+        <h3 style="font-size:21px">Ringkasan pesanan</h3>
+        <dl id="sumdl"></dl>
+        <div class="tot"><span>Perkiraan biaya</span><b id="sumtot"></b></div>
+        <button class="btn block" style="margin-top:18px" id="lanjut">Lanjut ke konfirmasi</button>
+        <p class="note" style="margin-top:12px">Pesanan belum dibuat sampai Anda mengonfirmasinya di halaman berikut.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONFIRMASI ============ -->
+<section class="view page" id="v-konfirmasi" hidden>
+  <div class="wrap">
+    <div class="okhead">
+      <div class="okic"><svg class="ico"><use href="#i-check"/></svg></div>
+      <span class="pill">Pesanan berhasil</span>
+      <h1>Pesanan Anda Sudah Kami Terima</h1>
+      <p id="okmsg"></p>
+      <p class="meta" id="okmeta"></p>
+    </div>
+    <div class="okgrid">
+      <div class="dcol">
+        <div class="card">
+          <h2>Ringkasan pesanan</h2>
+          <div class="kv" id="okkv"></div>
+          <div class="who" id="okwho"></div>
+        </div>
+        <div class="card">
+          <h2>Langkah berikutnya</h2>
+          <ol class="tl" id="oktl"></ol>
+        </div>
+      </div>
+      <div class="card strong bill">
+        <h2>Rincian biaya</h2>
+        <div id="okbill"></div>
+        <a class="btn block" href="#dashboard" style="margin-top:22px">Lihat dashboard keluarga</a>
+        <a class="btn ghost block" href="#pesan" style="margin-top:12px">Pesan lagi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="view page" id="v-dashboard" hidden>
+  <div class="wrap">
+    <h1>Dashboard Keluarga</h1>
+    <p class="lead">Kondisi Ibu Sari Wulandari, Selasa, 1 Desember 2026.</p>
+    <div class="alert" id="alert"></div>
+    <div class="stats" id="stats"></div>
+    <div class="dgrid">
+      <div class="dcol">
+        <div class="card">
+          <h2>Catat kondisi hari ini</h2>
+          <p class="muted" style="margin-top:6px;font-size:15px">Isi seperlunya. Data tampil di grafik dan dibagikan ke keluarga.</p>
+          <form class="form" id="catat" novalidate>
+            <label for="f-sys">Tekanan darah atas (mmHg)<input id="f-sys" type="number" inputmode="numeric" min="60" max="250" placeholder="Contoh: 120"></label>
+            <label for="f-dia">Tekanan darah bawah (mmHg)<input id="f-dia" type="number" inputmode="numeric" min="40" max="150" placeholder="Contoh: 80"></label>
+            <label for="f-glu">Gula darah (mg/dL)<input id="f-glu" type="number" inputmode="numeric" min="40" max="500" placeholder="Contoh: 100"></label>
+            <label for="f-act">Aktivitas hari ini<select id="f-act"><option>Jalan pagi</option><option>Senam ringan</option><option>Berkebun</option><option>Istirahat di rumah</option><option>Kontrol ke dokter</option></select></label>
+            <label for="f-note" class="full">Catatan (opsional)<input id="f-note" type="text" placeholder="Misalnya: nafsu makan baik"></label>
+            <div class="full" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">Simpan catatan</button><span class="saved" id="savedmsg" role="status"></span></div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Ringkasan 7 hari</h2>
+          <p class="muted" style="font-size:15px;margin-top:4px">25 November – 1 Desember 2026 (data contoh)</p>
+          <p class="chart-h">Tekanan darah</p><p class="note" id="bpavg"></p>
+          <div class="chart" id="bpfig" role="img" aria-label="Grafik tekanan darah 7 hari"></div>
+          <p class="chart-h">Gula darah</p><p class="note" id="gluavg"></p>
+          <div class="chart" id="glufig" role="img" aria-label="Grafik gula darah 7 hari"></div>
+        </div>
+      </div>
+      <div class="dcol">
+        <div class="card">
+          <h2>Jadwal obat</h2>
+          <p class="muted" style="font-size:15px;margin-top:4px">Selasa, 1 Desember 2026</p>
+          <div class="med" id="med"></div>
+        </div>
+        <div class="card">
+          <h2>Riwayat SOS</h2>
+          <p class="muted" style="font-size:15px;margin-top:4px">Peringatan terakhir yang dikirim.</p>
+          <ul class="hist" id="hist1"></ul>
+          <a class="btn ghost block" href="#sos">Buka halaman SOS</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOS ============ -->
+<section class="view page" id="v-sos" hidden>
+  <div class="wrap">
+    <h1>Tombol SOS</h1>
+    <p class="lead">Tekan sekali untuk mengirim peringatan dan lokasi ke keluarga dan kontak darurat.</p>
+    <div class="sosgrid">
+      <div class="card sosmain">
+        <button class="sosbtn" id="sosbtn" aria-describedby="sosstate">SOS</button>
+        <h2 id="sostitle">Tekan sekali untuk meminta bantuan</h2>
+        <div class="sosstate" id="sosstate" aria-live="assertive"><span class="chip"><svg class="ico"><use href="#i-pin"/></svg>Lokasi aktif: Jl. Melati No. 12</span></div>
+        <div class="how">
+          <h3 style="font-size:22px">Cara kerja</h3>
+          <ol><li>Tekan tombol SOS satu kali.</li><li>Hitung mundur 5 detik, dan Anda bisa membatalkannya.</li><li>Keluarga dan kontak darurat menerima peringatan beserta lokasi.</li></ol>
+          <p class="note" style="margin-top:14px">Ini versi demo: tidak ada pesan yang benar-benar dikirim. Dalam keadaan darurat, hubungi 112.</p>
+        </div>
+      </div>
+      <div class="dcol">
+        <div class="card">
+          <h2>Kontak darurat</h2>
+          <p class="muted" style="margin-top:6px">Menerima peringatan SOS dan lokasi Anda.</p>
+          <div id="contacts" style="margin-top:8px"></div>
+          <form class="addf" id="addf" hidden>
+            <input id="c-name" placeholder="Nama" aria-label="Nama kontak" required>
+            <input id="c-rel" placeholder="Hubungan, misalnya Cucu" aria-label="Hubungan">
+            <input id="c-tel" type="tel" placeholder="Nomor telepon" aria-label="Nomor telepon" required>
+            <div class="row" style="margin-top:4px"><button class="btn" type="submit">Simpan kontak</button><button class="btn ghost" type="button" id="addcancel">Batal</button></div>
+          </form>
+          <button class="btn block" id="addbtn" style="margin-top:16px"><svg class="ico"><use href="#i-plus"/></svg>Tambah kontak darurat</button>
+        </div>
+        <div class="card">
+          <div class="hrow"><div><h2>Riwayat SOS</h2><p class="muted" style="margin-top:6px">Kapan peringatan terakhir dikirim.</p></div></div>
+          <ul class="hist" id="hist2" style="margin-bottom:0"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c260-30 460-10 720 4 260 14 500-40 720-20v42H0z" fill="currentColor"/></svg></div>
+<div class="wavefoot">Lebih dekat, lebih peduli, lebih tenang bersama Seniora.</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rp=n=>'Rp '+n.toLocaleString('id-ID');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const DOW=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+
+// ---- data (ganti dengan data asli) ----
+const LAYANAN=[
+ {id:'harian',nama:'Pendamping harian',desc:'Menemani makan, jalan santai, dan aktivitas harian di rumah.',harga:35000,icon:'i-user'},
+ {id:'perawat',nama:'Perawat kunjungan',desc:'Membantu cek tekanan darah dan gula darah, serta mengingatkan jadwal obat.',harga:60000,icon:'i-heart'},
+ {id:'dokter',nama:'Dokter panggilan',desc:'Konsultasi dengan dokter langsung di rumah.',harga:0,icon:'i-plus-house',soon:true}];
+const PENDAMPING=[
+ {id:'ar',nama:'Aulia Rahmawati',kampus:'Universitas Nusantara Sehat',studi:'S1 Keperawatan, semester 7',ok:true},
+ {id:'dp',nama:'Dimas Prasetyo',kampus:'Politeknik Kesehatan Cendana',studi:'D3 Keperawatan, semester 5',ok:true},
+ {id:'np',nama:'Nabila Putri',kampus:'Institut Kesehatan Pelita Bangsa',studi:'S1 Kebidanan, semester 6',ok:true},
+ {id:'rh',nama:'Rizky Hidayat',kampus:'Akademi Keperawatan Mawar Putih',studi:'D3 Keperawatan, semester 3',ok:false}];
+const JAM=['07.00','09.00','13.00'],DUR=[2,4,8];
+const LANSIA='Ibu Sari Wulandari',ALAMAT='Jl. Melati No. 12',BIAYA_LAYANAN=10000;
+const DAYS=['Rab','Kam','Jum','Sab','Min','Sen','Sel'];
+const BP=[[128,82],[132,85],[126,80],[138,88],[130,84],[124,79],[127,81]];
+const GLU=[104,110,98,118,106,102,100];
+const MED=[{jam:'07.00',nama:'Obat tekanan darah',ket:'1 tablet, sesudah sarapan',done:true},{jam:'13.00',nama:'Obat gula darah',ket:'1 tablet, sesudah makan siang',done:false},{jam:'19.00',nama:'Vitamin',ket:'1 kapsul, sesudah makan malam',done:false}];
+const KONTAK=[{nama:'Rina Wulandari',ket:'Anak',tel:'0812-0000-0001'},{nama:'Bagas Santoso',ket:'Menantu',tel:'0812-0000-0002'},{nama:'Aulia Rahmawati',ket:'Pendamping bertugas hari ini',tel:'0812-0000-0003'},{nama:'Layanan darurat',ket:'Nomor 112',tel:'112',em:true}];
+const HIST=[{ok:true,t:'12 November 2026, 06.42',d:'Terkirim ke 3 kontak. Rina menerima dan menelepon kembali.'},{ok:false,t:'2 Oktober 2026, 15.10',d:'Dibatalkan dalam hitung mundur. Tidak ada peringatan terkirim.'},{ok:true,t:'19 September 2026, 21.30',d:'Terkirim ke 3 kontak. Bagas tiba dalam 15 menit.'}];
+let act={jenis:'Jalan pagi',ket:'30 menit, bersama Aulia R.'};
+
+const st={svc:'harian',day:3,jam:'09.00',dur:4,cg:'ar',order:null,seq:42};
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const tgl=d=>`${HARI[new Date(2026,11,d).getDay()]}, ${d} Desember 2026`;
+const svcOf=()=>LAYANAN.find(l=>l.id===st.svc);
+const cgOf=()=>PENDAMPING.find(p=>p.id===st.cg);
+
+// ---- router ----
+const ROUTES=['beranda','pesan','konfirmasi','dashboard','sos'];
+function route(){
+  let r=(location.hash||'#beranda').slice(1);
+  if(r==='layanan'){r='beranda'}
+  if(!ROUTES.includes(r))r='beranda';
+  if(r==='konfirmasi'&&!st.order){r='pesan'}
+  ROUTES.forEach(x=>$('#v-'+x).hidden=x!==r);
+  document.querySelectorAll('.links a').forEach(a=>{a.classList.toggle('on',a.dataset.r===r);a.toggleAttribute('aria-current',a.dataset.r===r)});
+  $('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+  if(r==='dashboard')drawCharts();
+  if(location.hash==='#layanan'){setTimeout(()=>$('#layanan').scrollIntoView(),0)}else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+$('#burger').onclick=()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>8),{passive:true});
+
+// ---- pesan ----
+function renderPesan(){
+  $('#svc').innerHTML=LAYANAN.map(l=>`<button class="card svcc ${st.svc===l.id?'sel':''}" data-s="${l.id}" ${l.soon?'disabled':''} aria-pressed="${st.svc===l.id}">
+    <span class="fi"><svg class="ico"><use href="#${l.icon}"/></svg></span><h3>${l.nama}</h3><p>${l.desc}</p>
+    <span class="ft"><span>${l.soon?'Segera hadir':'Mulai '+rp(l.harga)+' per jam'}</span>${st.svc===l.id?'<span style="display:flex;gap:4px;align-items:center"><svg class="ico" style="width:18px"><use href="#i-check"/></svg>Dipilih</span>':''}</span></button>`).join('');
+  let h=DOW.slice(1).concat('Min').map(d=>`<span class="dw">${d}</span>`).join('');
+  const off=(new Date(2026,11,1).getDay()+6)%7;
+  h+='<span></span>'.repeat(off);
+  for(let d=1;d<=31;d++)h+=`<button data-d="${d}" class="${st.day===d?'sel':''}" ${d<2?'disabled title="Minimal H+1"':''} aria-label="${tgl(d)}" aria-pressed="${st.day===d}">${d}</button>`;
+  $('#cal').innerHTML=h;
+  $('#calsel').textContent='Dipilih: '+tgl(st.day);
+  $('#jam').innerHTML=JAM.map(j=>`<button class="opt ${st.jam===j?'sel':''}" data-j="${j}" aria-pressed="${st.jam===j}">${j}</button>`).join('');
+  $('#dur').innerHTML=DUR.map(d=>`<button class="opt ${st.dur===d?'sel':''}" data-u="${d}" aria-pressed="${st.dur===d}">${d} jam</button>`).join('');
+  $('#cgs').innerHTML=PENDAMPING.map(p=>`<div class="card cg ${st.cg===p.id?'sel':''}">
+    <div class="top"><span class="ava">${ini(p.nama)}</span><h3>${p.nama}</h3></div>
+    <div><div class="lbl">Kampus</div><div class="val">${p.kampus}</div></div>
+    <div><div class="lbl">Bidang studi</div><div class="val">${p.studi}</div></div>
+    <div>${p.ok?'<span class="chip"><svg class="ico"><use href="#i-shield"/></svg>Terverifikasi</span>':'<span class="chip wait"><svg class="ico"><use href="#i-clock"/></svg>Menunggu verifikasi</span>'}</div>
+    ${p.ok?`<button class="btn ${st.cg===p.id?'':'ghost'} block" data-c="${p.id}" aria-pressed="${st.cg===p.id}">${st.cg===p.id?'Dipilih':'Pilih pendamping'}</button>`:'<button class="btn block" disabled>Belum bisa dipilih</button>'}</div>`).join('');
+  const s=svcOf(),c=cgOf();
+  $('#sumdl').innerHTML=[['Layanan',s.nama],['Tanggal',tgl(st.day)],['Jam dan durasi',`${st.jam} WIB, ${st.dur} jam`],['Pendamping',c.nama]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#sumtot').textContent=rp(s.harga*st.dur);
+}
+$('#v-pesan').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.s)st.svc=b.dataset.s;else if(b.dataset.d)st.day=+b.dataset.d;else if(b.dataset.j)st.jam=b.dataset.j;else if(b.dataset.u)st.dur=+b.dataset.u;else if(b.dataset.c)st.cg=b.dataset.c;else return;
+  renderPesan();
+});
+$('#lanjut').onclick=()=>{
+  const s=svcOf(),c=cgOf(),now=new Date();
+  const hh=String(now.getHours()).padStart(2,'0')+'.'+String(now.getMinutes()).padStart(2,'0');
+  st.order={s,c,day:st.day,jam:st.jam,dur:st.dur,no:'SNR-20261201-'+String(st.seq++).padStart(4,'0'),dibuat:hh};
+  renderOk();location.hash='#konfirmasi';
+};
+
+// ---- konfirmasi ----
+function renderOk(){
+  const o=st.order;if(!o)return;const sub=o.s.harga*o.dur,first=o.c.nama.split(' ')[0];
+  $('#okmsg').textContent=`${first} akan menerima pesanan ini. Kami kabarkan begitu ia mengonfirmasi jadwal.`;
+  $('#okmeta').textContent=`Nomor pesanan ${o.no}, dibuat 1 Desember 2026`;
+  $('#okkv').innerHTML=[['Layanan',o.s.nama],['Tanggal',tgl(o.day)],['Jam dan durasi',`${o.jam} WIB, ${o.dur} jam`],['Alamat layanan',ALAMAT],['Lansia',LANSIA]].map(([a,b])=>`<div><div class="lbl">${a}</div><div class="val">${b}</div></div>`).join('');
+  $('#okwho').innerHTML=`<span class="ava">${ini(o.c.nama)}</span><div><h3>${o.c.nama}</h3><div>${o.c.studi}</div><div class="lbl">${o.c.kampus}</div></div><span class="chip"><svg class="ico"><use href="#i-shield"/></svg>Terverifikasi</span>`;
+  $('#oktl').innerHTML=`<li><span class="d done"><svg class="ico"><use href="#i-check"/></svg></span><div><b>Pesanan dibuat</b><span>1 Desember 2026, ${o.dibuat}</span></div></li>
+   <li><span class="d"><svg class="ico"><use href="#i-clock"/></svg></span><div><b>Menunggu konfirmasi pendamping</b><span>Anda akan menerima pemberitahuan.</span></div></li>
+   <li><span class="d"><svg class="ico"><use href="#i-cal"/></svg></span><div><b>Pendamping datang sesuai jadwal</b><span>${tgl(o.day)}, ${o.jam} WIB</span></div></li>`;
+  $('#okbill').innerHTML=`<div class="ln"><span>${o.s.nama}, ${o.dur} jam × ${rp(o.s.harga)}</span><b>${rp(sub)}</b></div><div class="ln"><span>Biaya layanan</span><b>${rp(BIAYA_LAYANAN)}</b></div><div class="tot"><b style="font-size:17px;color:var(--ink)">Total</b><b>${rp(sub+BIAYA_LAYANAN)}</b></div>`;
+}
+
+// ---- dashboard ----
+function renderDash(){
+  const n=BP.length-1,done=MED.filter(m=>m.done).length,sosToday=HIST[0]&&HIST[0].today&&HIST[0].ok;
+  $('#alert').className='alert'+(sosToday?' warn':'');
+  $('#alert').innerHTML=`<svg class="ico" style="flex:none"><use href="#${sosToday?'i-warn':'i-shield'}"/></svg><span>${sosToday?'Ada peringatan SOS (simulasi) hari ini. Hubungi Ibu Sari sekarang.':'Semua catatan pagi sudah masuk. Tidak ada peringatan SOS hari ini.'}</span>`;
+  const S=[['Tekanan darah terakhir',`${BP[n][0]}/${BP[n][1]}`,'mmHg, dicatat '+last],['Gula darah terakhir',GLU[n],'mg/dL, dicatat '+last],['Aktivitas hari ini',act.jenis,act.ket],['Obat hari ini',`${done} dari ${MED.length}`,'sudah diminum']];
+  $('#stats').innerHTML=S.map(([a,b,c],i)=>`<div class="card stat"><div class="lbl">${a}</div><div class="big" style="${i==2?'font-size:clamp(22px,2.2vw,28px)':''}">${esc(b)}</div><div class="note">${esc(c)}</div></div>`).join('');
+  const nx=MED.findIndex(m=>!m.done);
+  $('#med').innerHTML=MED.map((m,i)=>`<div class="mi ${i===nx?'next':''}"><svg class="ico"><use href="#i-pill"/></svg><div><b>${m.jam} · ${m.nama}</b><span>${m.ket}</span></div>
+   <button data-m="${i}" aria-label="${m.done?'Batalkan tanda sudah':'Tandai sudah diminum'}: ${m.nama}">${m.done?'<svg class="ico" style="width:16px"><use href="#i-check"/></svg>Sudah':i===nx?'<svg class="ico" style="width:16px"><use href="#i-clock"/></svg>Berikutnya':'Terjadwal'}</button></div>`).join('');
+  const avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
+  $('#bpavg').textContent=`Rata-rata ${avg(BP.map(b=>b[0]))}/${avg(BP.map(b=>b[1]))} mmHg`;
+  $('#gluavg').textContent=`Rata-rata ${avg(GLU)} mg/dL`;
+  drawCharts();
+}
+let last='07.15';
+$('#med').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;MED[b.dataset.m].done=!MED[b.dataset.m].done;renderDash()});
+$('#catat').addEventListener('submit',e=>{
+  e.preventDefault();
+  const sy=+$('#f-sys').value,di=+$('#f-dia').value,gl=+$('#f-glu').value,msg=$('#savedmsg');
+  if((sy&&(sy<60||sy>250))||(di&&(di<40||di>150))||(gl&&(gl<40||gl>500))){msg.style.color='var(--red)';msg.textContent='Periksa lagi angkanya, sepertinya di luar rentang wajar.';return}
+  if(sy&&di&&di>=sy){msg.style.color='var(--red)';msg.textContent='Tekanan bawah harus lebih kecil dari tekanan atas.';return}
+  const n=BP.length-1;if(sy)BP[n][0]=sy;if(di)BP[n][1]=di;if(gl)GLU[n]=gl;
+  act={jenis:$('#f-act').value,ket:$('#f-note').value.trim()||'dicatat hari ini'};
+  const d=new Date();last=String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0');
+  msg.style.color='';msg.textContent='Tersimpan. Grafik hari Selasa sudah diperbarui.';
+  e.target.reset();renderDash();
+});
+function line(el,series,opt){
+  const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+  const L=40,R=W<480?54:70,T=22,B=34,all=series.flatMap(s=>s.v),lo=opt.lo,hi=opt.hi;
+  const x=i=>L+(W-L-R)*(i/(DAYS.length-1)),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  let g='';
+  opt.ticks.forEach(t=>g+=`<line x1="${L}" x2="${W-R+10}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-8}" y="${y(t)+5}" text-anchor="end" font-size="13" fill="var(--muted)">${t}</text>`);
+  g+=`<line x1="${L}" x2="${W-R+10}" y1="${H-B+4}" y2="${H-B+4}" stroke="var(--head)" stroke-width="2"/>`;
+  DAYS.forEach((d,i)=>g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--muted)" font-weight="${i===DAYS.length-1?800:500}">${d}</text>`);
+  series.forEach(s=>{
+    g+=`<polyline points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--head)" stroke-width="3" stroke-linejoin="round" ${s.dash?'stroke-dasharray="7 6"':''}/>`;
+    s.v.forEach((v,i)=>g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${s.dash?5:5.5}" fill="${s.dash?'var(--card)':'var(--head)'}" stroke="var(--head)" stroke-width="2.5"><title>${DAYS[i]}: ${v}</title></circle>`);
+    if(s.name)g+=`<text x="${x(DAYS.length-1)+12}" y="${y(s.v[s.v.length-1])+5}" font-size="14" font-weight="800" fill="var(--head)">${s.name}</text>`;
+    (s.mark||[]).forEach(i=>g+=`<text x="${x(i)}" y="${y(s.v[i])-12}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--head)" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${s.v[i]}</text>`);
+  });
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+function drawCharts(){
+  const bp=$('#bpfig'),gf=$('#glufig');
+  const mx=GLU.indexOf(Math.max(...GLU));
+  const sys=BP.map(b=>b[0]),dia=BP.map(b=>b[1]);
+  const lo=Math.min(70,Math.floor(Math.min(...dia)/10)*10-5),hi=Math.max(145,Math.ceil(Math.max(...sys)/10)*10+5);
+  line(bp,[{v:sys,name:'Atas'},{v:dia,name:'Bawah',dash:true}],{lo,hi,ticks:[80,100,120,140].filter(t=>t>lo&&t<hi)});
+  const glo=Math.min(90,Math.floor(Math.min(...GLU)/10)*10-5),ghi=Math.max(125,Math.ceil(Math.max(...GLU)/10)*10+5);
+  const gt=[];for(let t=Math.ceil(glo/10)*10;t<ghi;t+=10)gt.push(t);
+  line(gf,[{v:GLU,mark:[...new Set([mx,GLU.length-1])]}],{lo:glo,hi:ghi,ticks:gt.length>5?gt.filter((t,i)=>i%2==0):gt});
+}
+const chartRO=new ResizeObserver(()=>drawCharts());chartRO.observe($('#bpfig'));
+
+// ---- sos ----
+function renderSOS(){
+  $('#contacts').innerHTML=KONTAK.map(k=>`<div class="ct"><span class="ava">${k.em?'<svg class="ico"><use href="#i-shield-plus"/></svg>':esc(ini(k.nama))}</span><div><b>${esc(k.nama)}</b><span>${esc(k.ket)}${k.em?'':', '+esc(k.tel)}</span></div><a class="btn ghost" href="tel:${esc(k.tel.replace(/\D/g,''))}" aria-label="Telepon ${esc(k.nama)} di ${esc(k.tel)}"><svg class="ico" style="width:18px"><use href="#i-phone"/></svg>Telepon</a></div>`).join('');
+  const h=HIST.slice(0,3).map(x=>`<li><svg class="ico"><use href="#${x.ok?'i-shield':'i-x'}"/></svg><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></li>`).join('');
+  $('#hist1').innerHTML=h;$('#hist2').innerHTML=h;
+}
+let timer=null,left=0;
+const sosBtn=$('#sosbtn'),sosState=$('#sosstate'),sosTitle=$('#sostitle');
+const nowStr=()=>{const d=new Date();return `1 Desember 2026, ${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')}`};
+function resetSOS(){sosBtn.textContent='SOS';sosBtn.classList.remove('run');sosTitle.textContent='Tekan sekali untuk meminta bantuan';sosState.innerHTML='<span class="chip"><svg class="ico"><use href="#i-pin"/></svg>Lokasi aktif: Jl. Melati No. 12</span>'}
+function cancelSOS(){clearInterval(timer);timer=null;HIST.unshift({ok:false,today:true,t:nowStr(),d:'Dibatalkan dalam hitung mundur. Tidak ada peringatan terkirim.'});renderSOS();renderDash();resetSOS();sosState.insertAdjacentHTML('beforeend','<span class="saved">Dibatalkan. Tidak ada peringatan yang dikirim.</span>')}
+sosBtn.onclick=()=>{
+  if(timer){cancelSOS();return}
+  left=5;sosBtn.classList.add('run');sosBtn.textContent=left;sosTitle.textContent='Mengirim peringatan dalam…';
+  sosState.innerHTML='<button class="btn ghost" id="sosx" style="border-color:var(--red);color:var(--red)">Batalkan</button><span class="note">Atau tekan tombol merah sekali lagi.</span>';
+  $('#sosx').onclick=cancelSOS;
+  timer=setInterval(()=>{
+    left--;
+    if(left>0){sosBtn.textContent=left;return}
+    clearInterval(timer);timer=null;sosBtn.classList.remove('run');sosBtn.textContent='SOS';
+    const n=KONTAK.filter(k=>!k.em).length;
+    HIST.unshift({ok:true,today:true,t:nowStr(),d:`Simulasi: peringatan dan lokasi ditujukan ke ${n} kontak.`});
+    renderSOS();renderDash();
+    sosTitle.textContent='Simulasi selesai';
+    sosState.innerHTML=`<span class="chip" style="background:var(--redsoft)"><svg class="ico"><use href="#i-warn"/></svg>Mode demo: tidak ada pesan yang benar-benar terkirim</span><span class="note">Butuh bantuan sungguhan? Telepon 112.</span><button class="btn ghost" id="sosr">Selesai</button>`;
+    $('#sosr').onclick=resetSOS;
+  },1000);
+};
+$('#addbtn').onclick=()=>{$('#addf').hidden=false;$('#addbtn').hidden=true;$('#c-name').focus()};
+$('#addcancel').onclick=()=>{$('#addf').hidden=true;$('#addbtn').hidden=false};
+$('#addf').addEventListener('submit',e=>{
+  e.preventDefault();const nm=$('#c-name').value.trim(),tl=$('#c-tel').value.trim();
+  if(!nm||!tl){(nm?$('#c-tel'):$('#c-name')).focus();return}
+  KONTAK.splice(KONTAK.length-1,0,{nama:nm,ket:$('#c-rel').value.trim()||'Kontak darurat',tel:tl});
+  e.target.reset();$('#addf').hidden=true;$('#addbtn').hidden=false;renderSOS();
+});
+
+renderPesan();renderDash();renderSOS();route();
+}
+</script>
+</body>
+</html>
