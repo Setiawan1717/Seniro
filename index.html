@@ -575,8 +575,8 @@ summary.linkbtn{list-style:none}summary.linkbtn::-webkit-details-marker{display:
         <div class="sosstate" id="sosstate" aria-live="assertive"></div>
         <div class="how">
           <h3 style="font-size:22px">Cara kerja</h3>
-          <ol><li>Tekan tombol SOS satu kali.</li><li>Hitung mundur 5 detik, dan Anda bisa membatalkannya.</li><li>Keluarga dan kontak darurat menerima peringatan beserta lokasi.</li></ol>
-          <p class="note" style="margin-top:14px">Pengiriman pesan ke kontak belum aktif: peringatan baru tercatat di riwayat dan terlihat oleh keluarga di dashboard. Dalam keadaan darurat, hubungi 112.</p>
+          <ol><li>Tekan tombol SOS satu kali.</li><li>Hitung mundur 5 detik, dan Anda bisa membatalkannya.</li><li>WhatsApp terbuka dengan pesan darurat, alamat, dan lokasi. Tekan <b>Kirim</b>.</li></ol>
+          <p class="note" style="margin-top:14px">Pesan dikirim ke pusat bantuan Seniora di WhatsApp 0813-4969-3282 dan tercatat di riwayat yang dilihat keluarga. Dalam keadaan gawat, hubungi juga 112.</p>
         </div>
       </div>
       <div class="dcol">
@@ -636,6 +636,8 @@ const ERR={'Invalid login credentials':'Email atau password salah.','Email not c
 const errText=e=>{const m=e?.message||String(e);for(const k in ERR)if(m.includes(k))return ERR[k];if(/rate limit/i.test(m))return 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.';if(/fetch/i.test(m))return 'Tidak bisa terhubung ke server. Periksa koneksi internet.';return m};
 
 const JAM=['07.00','09.00','13.00','16.00'],DUR=[2,4,8];
+// Nomor WhatsApp tujuan SOS (format internasional tanpa +)
+const SOS_WA='6281349693282',SOS_WA_TAMPIL='0813-4969-3282';
 const tomorrow=addDays(today(),1);
 const S={session:null,profile:null,lansia:[],cur:null,layanan:[],pendamping:[],
   pick:{svc:'harian',date:tomorrow,jam:'09.00',dur:4,cg:null},calMonth:new Date(tomorrow.getFullYear(),tomorrow.getMonth(),1),
@@ -979,7 +981,7 @@ async function loadSOS(){
 }
 function renderSOS(){
   const row=(k,em)=>`<div class="ct"><span class="ava">${em?'<svg class="ico"><use href="#i-shield-plus"/></svg>':esc(ini(k.nama))}</span><div><b>${esc(k.nama)}</b><span>${esc(k.hubungan)}${em?'':', '+esc(k.telepon)}</span></div><a class="btn ghost" href="tel:${esc(k.telepon.replace(/[^\d+]/g,''))}" aria-label="Telepon ${esc(k.nama)} di ${esc(k.telepon)}"><svg class="ico" style="width:18px"><use href="#i-phone"/></svg>Telepon</a>${em?'<span style="width:36px"></span>':`<button class="x" data-k="${esc(k.id)}" aria-label="Hapus ${esc(k.nama)}">×</button>`}</div>`;
-  $('#contacts').innerHTML=(S.kontak.length?'':'<p class="empty">Belum ada kontak darurat. Tambahkan minimal satu anggota keluarga.</p>')+S.kontak.map(k=>row(k)).join('')+row({nama:'Layanan darurat',hubungan:'Nomor 112',telepon:'112'},true);
+  $('#contacts').innerHTML=(S.kontak.length?'':'<p class="empty">Belum ada kontak darurat. Tambahkan minimal satu anggota keluarga.</p>')+S.kontak.map(k=>row(k)).join('')+`<div class="ct"><span class="ava" style="background:#CDEBD6;color:#1E7A3C"><svg class="ico"><use href="#i-phone"/></svg></span><div><b>Pusat bantuan Seniora</b><span>WhatsApp, ${SOS_WA_TAMPIL}</span></div><a class="btn ghost" href="https://wa.me/${SOS_WA}?text=${encodeURIComponent('Halo Seniora, saya butuh bantuan.')}" aria-label="Kirim WhatsApp ke pusat bantuan Seniora">WhatsApp</a><span style="width:36px"></span></div>`+row({nama:'Layanan darurat',hubungan:'Nomor 112',telepon:'112'},true);
   $('#hist2').innerHTML=histHTML(S.sos);
 }
 $('#contacts').addEventListener('click',async e=>{
@@ -989,7 +991,19 @@ $('#contacts').addEventListener('click',async e=>{
   if(error){msg($('#addmsg'),errText(error),true);return}
   loadSOS();
 });
-let timer=null,left=0;
+let timer=null,left=0,lokasi=null;
+function ambilLokasi(){lokasi=null;if(!navigator.geolocation)return;try{navigator.geolocation.getCurrentPosition(p=>{lokasi={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy)}},()=>{},{enableHighAccuracy:true,timeout:8000,maximumAge:60000})}catch(e){}}
+function pesanSOS(){
+  const d=new Date(),L=S.cur,pengirim=S.profile?.nama||S.session?.user?.email||'Pengguna Seniora',tel=S.profile?.telepon;
+  const b=['*SOS SENIORA - BUTUH BANTUAN SEGERA*','',`${L.nama} membutuhkan bantuan darurat.`,'',`Alamat: ${L.alamat||'-'}`];
+  if(lokasi)b.push(`Lokasi saat ini: https://maps.google.com/?q=${lokasi.lat},${lokasi.lng}`+(lokasi.acc?` (akurasi sekitar ${lokasi.acc} m)`:''));
+  b.push(`Waktu: ${tglP(d)}, pukul ${jamS(d)}`,`Dikirim oleh: ${pengirim}${tel?' ('+tel+')':''}`);
+  if(S.kontak.length)b.push('','Kontak keluarga:',...S.kontak.map(k=>`- ${k.nama} (${k.hubungan}): ${k.telepon}`));
+  b.push('','Mohon segera hubungi atau datang ke lokasi. Jika kondisi gawat, hubungi 112.');
+  return b.join('\n');
+}
+const waSOS=()=>`https://wa.me/${SOS_WA}?text=${encodeURIComponent(pesanSOS())}`;
+const isHP=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 function resetSOS(){sosBtn.textContent='SOS';sosBtn.classList.remove('run');sosTitle.textContent='Tekan sekali untuk meminta bantuan';sosState.innerHTML=`<span class="chip"><svg class="ico"><use href="#i-pin"/></svg>Lokasi: ${esc(S.cur?.alamat||'-')}</span>`}
 async function logSOS(status,ket){
   const {error}=await sb.from('riwayat_sos').insert({lansia_id:S.cur.id,status,keterangan:ket});
@@ -999,17 +1013,19 @@ async function cancelSOS(){clearInterval(timer);timer=null;resetSOS();sosState.i
 sosBtn.onclick=()=>{
   if(!S.cur)return;
   if(timer){cancelSOS();return}
-  left=5;sosBtn.classList.add('run');sosBtn.textContent=left;sosTitle.textContent='Mengirim peringatan dalam…';
+  ambilLokasi();left=5;sosBtn.classList.add('run');sosBtn.textContent=left;sosTitle.textContent='Mengirim peringatan dalam…';
   sosState.innerHTML='<button class="btn ghost" id="sosx" style="border-color:var(--red);color:var(--red)">Batalkan</button><span class="note">Atau tekan tombol merah sekali lagi.</span>';
   $('#sosx').onclick=cancelSOS;
   timer=setInterval(async()=>{
     left--;
     if(left>0){sosBtn.textContent=left;return}
     clearInterval(timer);timer=null;sosBtn.classList.remove('run');sosBtn.textContent='SOS';
-    sosTitle.textContent='Peringatan tercatat';
-    const n=S.kontak.length,err=await logSOS('terkirim',`Peringatan dicatat untuk ${n} kontak darurat. Pengiriman pesan otomatis belum aktif.`);
-    sosTitle.textContent=err?'Gagal mencatat peringatan':'Peringatan tercatat';
-    sosState.innerHTML=err?`<span class="msg err">${esc(errText(err))}</span><span class="note">Telepon 112 atau kontak di samping secara langsung.</span>`:`<span class="chip" style="background:var(--redsoft)"><svg class="ico"><use href="#i-warn"/></svg>Keluarga melihatnya di dashboard</span><span class="note">Pesan otomatis ke kontak belum aktif. Telepon kontak di samping atau 112 sekarang juga.</span><button class="btn ghost" id="sosr">Selesai</button>`;
+    const link=waSOS();
+    sosTitle.textContent='Membuka WhatsApp…';
+    const err=await logSOS('terkirim',`Pesan darurat dibuka di WhatsApp ke pusat bantuan Seniora (${SOS_WA_TAMPIL})${lokasi?' beserta lokasi':''}.`);
+    sosTitle.textContent='Tekan Kirim di WhatsApp';
+    sosState.innerHTML=`<a class="btn" href="${esc(link)}" style="background:#1E7A3C;border-color:#1E7A3C;color:#fff">Buka WhatsApp dan kirim pesan</a><span class="note">Pesan ke ${SOS_WA_TAMPIL} sudah terisi${lokasi?' lengkap dengan lokasi':''}. Pastikan Anda menekan <b>Kirim</b> di WhatsApp.</span>${err?`<span class="msg err">Riwayat gagal dicatat: ${esc(errText(err))}</span>`:''}<button class="btn ghost" id="sosr">Selesai</button>`;
+    if(isHP)location.href=link;
     const r=$('#sosr');if(r)r.onclick=resetSOS;
   },1000);
 };
