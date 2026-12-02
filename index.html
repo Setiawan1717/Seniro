@@ -972,8 +972,9 @@ const chartRO=new ResizeObserver(()=>drawCharts());chartRO.observe($('#bpfig'));
 // ---------- sos ----------
 const sosBtn=$('#sosbtn'),sosState=$('#sosstate'),sosTitle=$('#sostitle');
 async function loadSOS(){
-  if(!S.cur){sosBtn.disabled=true;sosState.innerHTML='<span class="note">Tambahkan profil orang tua di <a href="#dashboard">Dashboard Keluarga</a> dulu.</span>';$('#contacts').innerHTML='';$('#hist2').innerHTML='';$('#addbtn').hidden=true;return}
-  sosBtn.disabled=false;$('#addbtn').hidden=!$('#addf').hidden;
+  sosBtn.disabled=false;
+  if(!S.cur){if(!timer)resetSOS();S.kontak=[];S.sos=[];$('#kontaksub').textContent='Tambahkan profil orang tua di Dashboard Keluarga untuk menyimpan kontak dan riwayat.';$('#addbtn').hidden=true;renderSOS();$('#hist2').innerHTML='<li class="empty">Riwayat tersimpan setelah profil orang tua dibuat.</li>';return}
+  $('#addbtn').hidden=!$('#addf').hidden;
   $('#kontaksub').textContent=`Menerima peringatan SOS dan lokasi ${S.cur.nama}.`;
   if(!timer)resetSOS();
   const [k,h]=await Promise.all([sb.from('kontak_darurat').select('*').eq('lansia_id',S.cur.id).order('created_at'),sb.from('riwayat_sos').select('*').eq('lansia_id',S.cur.id).order('dibuat_pada',{ascending:false}).limit(5)]);
@@ -995,7 +996,9 @@ let timer=null,left=0,lokasi=null;
 function ambilLokasi(){lokasi=null;if(!navigator.geolocation)return;try{navigator.geolocation.getCurrentPosition(p=>{lokasi={lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy)}},()=>{},{enableHighAccuracy:true,timeout:8000,maximumAge:60000})}catch(e){}}
 function pesanSOS(){
   const d=new Date(),L=S.cur,pengirim=S.profile?.nama||S.session?.user?.email||'Pengguna Seniora',tel=S.profile?.telepon;
-  const b=['*SOS SENIORA - BUTUH BANTUAN SEGERA*','',`${L.nama} membutuhkan bantuan darurat.`,'',`Alamat: ${L.alamat||'-'}`];
+  const b=['*SOS SENIORA - BUTUH BANTUAN SEGERA*','',`${L?L.nama:pengirim} membutuhkan bantuan darurat.`,''];
+  if(L)b.push(`Alamat: ${L.alamat||'-'}`);
+  if(!L&&!lokasi)b.push('Lokasi: belum terbaca, mohon hubungi pengirim.');
   if(lokasi)b.push(`Lokasi saat ini: https://maps.google.com/?q=${lokasi.lat},${lokasi.lng}`+(lokasi.acc?` (akurasi sekitar ${lokasi.acc} m)`:''));
   b.push(`Waktu: ${tglP(d)}, pukul ${jamS(d)}`,`Dikirim oleh: ${pengirim}${tel?' ('+tel+')':''}`);
   if(S.kontak.length)b.push('','Kontak keluarga:',...S.kontak.map(k=>`- ${k.nama} (${k.hubungan}): ${k.telepon}`));
@@ -1004,14 +1007,14 @@ function pesanSOS(){
 }
 const waSOS=()=>`https://wa.me/${SOS_WA}?text=${encodeURIComponent(pesanSOS())}`;
 const isHP=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-function resetSOS(){sosBtn.textContent='SOS';sosBtn.classList.remove('run');sosTitle.textContent='Tekan sekali untuk meminta bantuan';sosState.innerHTML=`<span class="chip"><svg class="ico"><use href="#i-pin"/></svg>Lokasi: ${esc(S.cur?.alamat||'-')}</span>`}
+function resetSOS(){sosBtn.textContent='SOS';sosBtn.classList.remove('run');sosTitle.textContent='Tekan sekali untuk meminta bantuan';sosState.innerHTML=S.cur?`<span class="chip"><svg class="ico"><use href="#i-pin"/></svg>Lokasi: ${esc(S.cur.alamat||'-')}</span>`:'<span class="chip"><svg class="ico"><use href="#i-pin"/></svg>Lokasi diambil dari HP saat SOS ditekan</span><span class="note">Belum ada profil orang tua. <a href="#dashboard">Tambahkan di Dashboard</a> supaya alamat dan kontak ikut terkirim.</span>'}
 async function logSOS(status,ket){
+  if(!S.cur)return null;
   const {error}=await sb.from('riwayat_sos').insert({lansia_id:S.cur.id,status,keterangan:ket});
   await loadSOS();return error;
 }
 async function cancelSOS(){clearInterval(timer);timer=null;resetSOS();sosState.insertAdjacentHTML('beforeend','<span class="saved">Dibatalkan. Tidak ada peringatan yang dikirim.</span>');await logSOS('dibatalkan','Dibatalkan dalam hitung mundur. Tidak ada peringatan terkirim.')}
 sosBtn.onclick=()=>{
-  if(!S.cur)return;
   if(timer){cancelSOS();return}
   ambilLokasi();left=5;sosBtn.classList.add('run');sosBtn.textContent=left;sosTitle.textContent='Mengirim peringatan dalam…';
   sosState.innerHTML='<button class="btn ghost" id="sosx" style="border-color:var(--red);color:var(--red)">Batalkan</button><span class="note">Atau tekan tombol merah sekali lagi.</span>';
